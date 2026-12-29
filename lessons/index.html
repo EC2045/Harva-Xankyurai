@@ -23,9 +23,12 @@
   <meta name="twitter:description" content="盤面を動かして学べる5ユニット・23問。駒の動き、Nkantのルール、2手先の勝ち筋まで練習できます。">
   <meta name="twitter:image" content="https://hx.tasrva.xyz/lessons/share.png">
   <meta name="twitter:image:alt" content="対局レッスンのタイトルと、実戦問題「セルヴァだけで逆転」の練習盤。">
-  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="course.css?v=2">
   <script src="../rules.js" defer></script>
-  <script src="course.js" defer></script>
+  <script src="../assets/three.min.js" defer></script>
+  <script src="../assets/pieces-3d.js" defer></script>
+  <script src="board-3d.js" defer></script>
+  <script src="course.js?v=2" defer></script>
 </head>
 <body>
 <header class="lesson-header">
@@ -69,7 +72,13 @@
       <p id="lessonPrompt"></p>
     </div>
     <div id="lessonBoardArea" class="lesson-board-area" hidden>
-      <div class="lesson-board-info"><span id="lessonTurn"></span><span id="lessonPhase"></span></div>
+      <div class="lesson-board-info">
+        <span id="lessonTurn"></span>
+        <span id="lessonPhase"></span>
+        <button id="lessonView" type="button" aria-label="3D表示" aria-pressed="false" hidden>3D</button>
+      </div>
+      <div id="lesson3d" class="lesson-3d" aria-hidden="true" hidden></div>
+      <p id="lessonViewStatus" class="lesson-view-status" role="status" hidden></p>
       <div id="lessonBoard" class="lesson-board" role="group" aria-label="練習盤" aria-describedby="lessonPrompt"></div>
       <p id="lessonMoveLine"></p>
     </div>

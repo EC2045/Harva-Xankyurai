@@ -311,3 +311,51 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 @media (max-width: 520px) {
   .lesson-units { grid-template-columns: 1fr; }
 }
+
+.lesson-board-info {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#lessonView {
+  margin-inline-start: auto;
+  padding: 5px 9px;
+  font-size: .78rem;
+}
+
+#lessonView[aria-pressed="true"] {
+  background: #3b5b46;
+  border-color: #79a187;
+  color: #e5f5e7;
+}
+
+.lesson-3d {
+  aspect-ratio: 1.11;
+  background: radial-gradient(ellipse at 50% 44%, #233b2d, #141f19 73%);
+  border: 1px solid #405748;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.lesson-3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+[data-board-view="3d"] .lesson-board {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.lesson-view-status {
+  margin: 5px 0;
+  color: #c3d2c5;
+  font-size: .8rem;
+}

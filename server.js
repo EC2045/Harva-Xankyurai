@@ -16,6 +16,8 @@ const assets = new Map([
   ['/index.html', ['index.html', 'text/html']],
   ['/share.png', ['share.png', 'image/png']],
   ['/rules.js', ['rules.js', 'text/javascript']],
+  ['/assets/three.min.js', ['assets/three.min.js', 'text/javascript']],
+  ['/assets/pieces-3d.js', ['assets/pieces-3d.js', 'text/javascript']],
   ['/play.js', ['play.js', 'text/javascript']],
   ['/play.css', ['play.css', 'text/css']],
   ['/lessons/', ['lessons/index.html', 'text/html']],
@@ -23,6 +25,7 @@ const assets = new Map([
   ['/lessons/share.png', ['lessons/share.png', 'image/png']],
   ['/lessons/course.css', ['lessons/course.css', 'text/css']],
   ['/lessons/course.js', ['lessons/course.js', 'text/javascript']],
+  ['/lessons/board-3d.js', ['lessons/board-3d.js', 'text/javascript']],
 ]);
 
 class RequestError extends Error {

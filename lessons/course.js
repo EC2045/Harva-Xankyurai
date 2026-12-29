@@ -198,6 +198,45 @@ let exerciseSelection;
 let exerciseLast;
 let exerciseCells = new Map();
 let boardTabStop;
+let exerciseBounds;
+let board3D;
+let board3DUnavailable = false;
+const viewStorageKey = 'hx-lesson-view';
+let prefer3D = true;
+try { prefer3D = localStorage.getItem(viewStorageKey) !== '2d'; } catch {}
+
+function useFallbackBoard() {
+  board3DUnavailable = true;
+  $('lessonBoardArea').dataset.boardView = '2d';
+  $('lesson3d').hidden = true;
+  $('lessonView').hidden = true;
+  setText('lessonViewStatus', '3D表示を利用できないため、2Dで表示しています。');
+  $('lessonViewStatus').hidden = false;
+}
+
+function applyLessonView() {
+  const available = !board3DUnavailable && typeof createLessonBoard3D === 'function' &&
+    typeof THREE !== 'undefined' && typeof batchModel === 'function';
+  if (!available) return useFallbackBoard();
+  $('lessonView').hidden = false;
+  const container = $('lesson3d');
+  container.hidden = !prefer3D;
+  if (prefer3D && !board3D) {
+    try {
+      board3D = createLessonBoard3D(container, square => {
+        setBoardTabStop(square);
+        playExerciseSquare(square);
+      }, useFallbackBoard);
+    } catch {
+      useFallbackBoard();
+      return;
+    }
+  }
+  $('lessonBoardArea').dataset.boardView = prefer3D ? '3d' : '2d';
+  $('lessonView').setAttribute('aria-pressed', String(prefer3D));
+  setText('lessonView', prefer3D ? '2Dに切り替え' : '3Dに切り替え');
+  if (prefer3D) board3D.resize();
+}
 
 function loadCourseProgress() {
   try {
@@ -324,6 +363,7 @@ function resetExercise() {
       }
     }
     createExerciseBoard();
+    applyLessonView();
     drawExerciseBoard();
   }
   const options = $('lessonOptions');
@@ -368,6 +408,7 @@ function createExerciseBoard() {
   const squares = positions.map(lessonCoordinate);
   const [left, right] = exercise.fullBoard ? [0, N] : axisRange(squares.map(xOf), 7);
   const [bottom, top] = exercise.fullBoard ? [0, N] : axisRange(squares.map(yOf), 6);
+  exerciseBounds = { left, right, bottom, top };
   board.style.setProperty('--lesson-columns', right - left);
   board.classList.toggle('full-board', Boolean(exercise.fullBoard));
   board.replaceChildren();
@@ -389,6 +430,7 @@ function createExerciseBoard() {
       const cell = document.createElement(exercise.steps ? 'button' : 'span');
       cell.className = 'lesson-cell';
       cell.classList.toggle('alt', (x + y) % 2 === 1);
+      cell.dataset.square = String(i);
       if (exercise.steps) {
         cell.type = 'button';
         cell.tabIndex = -1;
@@ -429,13 +471,13 @@ function setBoardTabStop(square) {
 function drawExerciseBoard() {
   const step = currentExercise.steps?.[exerciseStep];
   const goal = step?.target ? lessonCoordinate(step.target) : -1;
-  const moves = exerciseHints >= 2 && exerciseSelection >= 0 ? movesFrom(exerciseState, exerciseSelection) : [];
+  const moves = exerciseSelection >= 0 ? movesFrom(exerciseState, exerciseSelection) : [];
   for (const [i, cell] of exerciseCells) {
     const p = exerciseState.b[i];
     cell.classList.toggle('nk', !exerciseState.fallen && nk(i));
     cell.classList.toggle('lesson-goal', i === goal);
     cell.classList.toggle('lesson-selected', i === exerciseSelection);
-    cell.classList.toggle('lesson-legal', moves.some(move => move.to === i));
+    cell.classList.toggle('lesson-legal', exerciseHints >= 2 && moves.some(move => move.to === i));
     cell.classList.toggle('lesson-last', exerciseLast.includes(i));
     if (cell.tagName === 'BUTTON') cell.setAttribute('aria-pressed', String(i === exerciseSelection));
     const label = coord(i) + (p ? ' ' + sideName(Math.sign(p)) + 'の' + names[Math.abs(p)] : ' 空き') +
@@ -454,6 +496,18 @@ function drawExerciseBoard() {
   $('lessonPhase').classList.toggle('fallen', Boolean(exerciseState.fallen));
   setText('lessonMoveLine', exerciseLast.length ? exerciseMoveText : '駒を選び、移動先を選んでください。');
   $('lessonMoveLine').hidden = !currentExercise.steps;
+  if (prefer3D && board3D && !board3DUnavailable) {
+    board3D.update({
+      bounds: exerciseBounds,
+      position: exerciseState,
+      selected: exerciseSelection,
+      goal,
+      last: exerciseLast,
+      moves,
+      showMoves: exerciseHints >= 2,
+      interactive: Boolean(currentExercise.steps && !exerciseFinished),
+    });
+  }
 }
 
 let exerciseMoveText = '';
@@ -585,5 +639,14 @@ $('lessonNext').onclick = () => {
       : 'このレッスンは完了です。残りの問題はコース一覧から選べます。';
   updateCourse(message);
 };
+
+$('lessonView').onclick = () => {
+  prefer3D = !prefer3D;
+  try { localStorage.setItem(viewStorageKey, prefer3D ? '3d' : '2d'); } catch {}
+  applyLessonView();
+  drawExerciseBoard();
+};
+$('lessonBoard').addEventListener('focusin', event => board3D?.focus(Number(event.target.dataset.square)));
+$('lessonBoard').addEventListener('focusout', () => board3D?.focus(-1));
 
 updateCourse('', false);
