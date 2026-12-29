@@ -1,16 +1,18 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Serlva · Nkant</title>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Harva-Xankyurai · ハルヴァジャンキュライ</title>
 <style>
 :root{color-scheme:dark;--bg:#10131b;--panel:#191e29;--line:#343b4d;--gold:#eccf97;--muted:#aab1c3;--purple:#aaa1ff;--green:#7adbbd}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 10%,#202635 0,#10131b 55%);color:#f0ece6;font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}button:disabled{opacity:.45;cursor:default}header{display:flex;justify-content:space-between;align-items:center;padding:17px 28px;max-width:1500px;margin:auto;border-bottom:1px solid var(--line);gap:13px}.brand{font:28px Georgia,serif;letter-spacing:.10em}.brand small{display:block;color:var(--muted);font:11px system-ui;letter-spacing:.13em;margin-top:3px}.toolbar{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}button,select{background:#1d2431;border:1px solid #41495b;border-radius:8px;padding:9px 12px;color:#f0ece6}button.active,button[aria-pressed=true]{border-color:#d2b57f;background:#393126;color:#ffe2a7}.primary{background:#d5b47a;color:#1e1a17;border-color:#d5b47a;font-weight:700}main{max-width:1500px;margin:auto;padding:17px 25px 24px;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:15px}.play{min-width:0;display:flex;flex-direction:column;gap:10px}.status{display:flex;align-items:center;justify-content:space-between;padding:10px 15px;border:1px solid var(--line);background:#191e29;border-radius:11px;gap:12px}.status strong{font-size:15px}.status span{font-size:12px;color:var(--muted)}.turn-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#ffe1a8;box-shadow:0 0 10px #e9c785;margin-right:8px}.turn-dot.black{background:#9690ff;box-shadow:0 0 10px #9690ff}.stage{position:relative;overflow:hidden;min-height:400px;height:clamp(440px,71vh,800px);border-radius:13px;border:1px solid #424a5a;background:radial-gradient(ellipse,#3a414f,#141923 70%)}#view{position:absolute;inset:0;touch-action:none}#view canvas{display:block;width:100%;height:100%;touch-action:none}.stage-tools{position:absolute;bottom:11px;left:11px;right:11px;display:flex;justify-content:space-between;gap:5px;pointer-events:none}.stage-tools button{pointer-events:auto;background:#131722e8;padding:8px 11px}.stage-tools .group{display:flex;gap:5px}.hint{font-size:11px;color:#c4c8d5;align-self:end;text-shadow:0 1px black;max-width:160px}.sidebar{display:flex;flex-direction:column;gap:10px;min-width:0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:15px}.panel h2{font-size:12px;font-weight:650;letter-spacing:.06em;color:#c3c8d6;margin:0 0 11px}.phase{font-size:17px;color:var(--green);margin-bottom:7px;font-weight:650}.phase.broken{color:#f6bc8d}.sub{font-size:12px;line-height:1.65;color:var(--muted);margin:4px 0}.counts{display:grid;grid-template-columns:1fr 1fr;gap:9px}.count{border:1px solid #41495b;border-radius:8px;padding:10px;font-size:12px}.count strong{display:block;font:27px Georgia;color:var(--gold);margin-top:3px}.count.black strong{color:var(--purple)}.voicebox{display:flex;gap:5px;margin:9px 0}.voicebox input{width:100%;min-width:0;padding:10px;border:1px solid #444e62;background:#10141c;border-radius:7px}.mic{width:100%;display:flex;justify-content:center;align-items:center;gap:6px}.mic.listening{background:#653a44;border-color:#f1a2a2}.log{max-height:177px;overflow:auto;display:flex;flex-direction:column;gap:5px;font-size:12px;color:#c3cbda}.log div{padding:6px 0;border-bottom:1px solid #303849;display:flex;gap:7px}.log .num{color:#8b95a9;min-width:24px}.legend{display:grid;grid-template-columns:1fr 1fr;gap:7px}.legend span{font-size:12px;color:#d1d4de}.legend b{display:inline-grid;place-items:center;width:21px;font-size:18px;color:var(--gold);margin-right:5px}.message{min-height:18px;font-size:12px;color:var(--gold);line-height:1.5}.error{position:absolute;top:12px;left:12px;right:12px;background:#3c2633;border:1px solid #956d82;padding:10px;border-radius:8px;font-size:12px;z-index:3}.error[hidden]{display:none}#grid2d{position:absolute;inset:10px 8px 49px;display:grid;place-items:center}#grid2d[hidden]{display:none}.board2d{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));grid-template-rows:repeat(13,minmax(0,1fr));width:min(100%,var(--sz,520px));aspect-ratio:1;gap:1px}.cell{border:0;position:relative;border-radius:1px;padding:0;display:grid;place-items:center;font-size:clamp(16px,3.4vw,36px);color:#fff;background:#3f4859;min-width:0;overflow:hidden}.cell.alt{background:#293240}.cell.nk{background:#27564f}.cell.nk.alt{background:#1e413d}.cell.sel{outline:2px solid #ffe2a4;z-index:1}.cell.last{box-shadow:inset 0 0 0 2px #b99a63}.cell.legal:after{content:'';position:absolute;width:23%;height:23%;border-radius:50%;background:#91eac0;box-shadow:0 0 6px #91eac0}.cell.capture:after{width:90%;height:90%;background:none;border:2px solid #ffae86}.cell .pw,.cell .pb{position:relative;z-index:1;line-height:1;background:#ded6bf;border-radius:50%;border:1px solid #f2dc9e;color:#343036;aspect-ratio:1;width:78%;display:grid;place-items:center;box-shadow:0 1px 4px #0008}.cell .pb{background:#202747;color:#c5baff;border-color:#8f87e9}.cell .locked{opacity:.65}.axis2d{font-size:10px;display:grid;place-items:center;color:#bcc4d8}.break2d{animation:break .6s ease-out}@keyframes break{0%{box-shadow:inset 0 0 25px 15px #fff;background:#fff}100%{box-shadow:none}}.selected-meta{font-size:12px;color:#e9d0a3}.modal{position:absolute;z-index:5;top:50%;left:50%;transform:translate(-50%,-50%);background:#171d2bf2;border:1px solid #d8bc83;border-radius:13px;text-align:center;width:min(85%,320px);padding:23px;box-shadow:0 18px 60px #0008}.modal[hidden]{display:none}.modal h2{font:28px Georgia;margin:0 0 11px;color:var(--gold)}.modal button{margin-top:10px}
 @media(max-width:990px){main{padding:12px;grid-template-columns:minmax(0,1fr) 270px;gap:10px}header{padding:13px}.stage{height:clamp(420px,65vh,700px)}.panel{padding:12px}}@media(max-width:730px){main{display:flex;flex-direction:column}.stage{height:clamp(390px,65vh,650px)}.sidebar{display:grid;grid-template-columns:1fr 1fr}.sidebar .voice-panel{grid-column:1/-1}header{align-items:flex-start}.brand{font-size:21px}header button,header select{padding:7px;font-size:11px}.status{padding:9px}.hint{display:none}.stage-tools{justify-content:flex-end}.panel h2{margin-bottom:7px}.counts{gap:5px}.count{padding:6px}.count strong{font-size:20px}}
 
 #view canvas{cursor:grab}#view canvas:active{cursor:grabbing}.board2d,.board2d .cell{touch-action:none;user-select:none;-webkit-user-select:none}.cell.drag-source>span{opacity:.28}.cell.drag-over{outline:3px solid #adffd0;z-index:2}.cell.drag-invalid{outline:3px solid #fa8181;z-index:2}.drag-ghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-50%);display:grid;place-items:center;border:2px solid #f2dc9e;border-radius:50%;background:#ded6bf;color:#343036;box-shadow:0 9px 16px #0009;line-height:1}.drag-ghost.pb{background:#202747;color:#c5baff;border-color:#8f87e9}
+
+.brand{font-size:clamp(17px,2.5vw,28px)}.phase-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}.phase-head h2{margin:0}.guide-toggle{font-size:11px;padding:6px 8px;white-space:nowrap}.guide-note{color:#c1d5be;font-size:11px;line-height:1.55;margin:5px 0 10px}.voicebox button{flex-shrink:0;white-space:nowrap}.piece-guides{position:absolute;inset:0;pointer-events:none;z-index:3;display:block}.piece-arrow{position:absolute;display:block;font-size:clamp(7px,1.1vw,12px);line-height:1;font-weight:900;filter:drop-shadow(0 0 1px #10131b);transform-origin:center;white-space:nowrap}.guide-white .piece-arrow,.guide-white .guide-lock{color:#ffe0a0}.guide-black .piece-arrow,.guide-black .guide-lock{color:#c4c3ff}.piece-arrow.blocked{opacity:.34}.piece-arrow.jumping{font-style:italic}.piece-arrow.warping{filter:drop-shadow(0 0 2px #f5b5ff)}.guide-lock{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:14px;font-weight:900;line-height:1}.cell .piece-guides{aspect-ratio:unset;width:100%;border-radius:0;background:none;box-shadow:none;border:none}
 </style></head><body>
-<header><div class="brand">SERLVA<small>セルヴァ · NKANT</small></div><div class="toolbar"><select id="mode" aria-label="対戦モード"><option value="cpu">CPU対戦</option><option value="local">2人対戦</option></select><select id="level" aria-label="CPU難易度"><option value="easy">初級</option><option value="normal" selected>中級</option><option value="hard">上級</option></select><button id="undo">一手戻す</button><button class="primary" id="restart">新しい対局</button></div></header>
+<header><div class="brand">HARVA-XANKYURAI<small>ハルヴァジャンキュライ</small></div><div class="toolbar"><select id="mode" aria-label="対戦モード"><option value="cpu">CPU対戦</option><option value="local">2人対戦</option></select><select id="level" aria-label="CPU難易度"><option value="easy">初級</option><option value="normal" selected>中級</option><option value="hard">上級</option></select><button id="undo">一手戻す</button><button class="primary" id="restart">新しい対局</button></div></header>
 <main><section class="play"><div class="status"><div><i id="turnDot" class="turn-dot"></i><strong id="turnLabel">白の手番</strong></div><span id="turnMeta">第1手</span></div>
 <div class="stage" id="stage"><div id="view"></div><div id="grid2d" hidden><div class="board2d" id="board2d"></div></div><div class="error" id="renderError" hidden>3D描画が利用できないため、2D盤面を表示しています。</div><div id="result" class="modal" hidden><h2 id="resultTitle"></h2><p id="resultText" class="sub"></p><button class="primary" id="again">もう一度</button></div><div class="stage-tools"><span class="hint">駒をドラッグ、またはタップして移動</span><div class="group"><button id="viewMode" aria-pressed="false">2D</button><button id="angle">視点</button><button id="zoomOut" aria-label="縮小">−</button><button id="zoomIn" aria-label="拡大">＋</button><button id="resetView" aria-label="視点リセット">↺</button></div></div></div>
 <div class="status"><span id="selectedMeta">駒をドラッグ、または選択してください</span><span id="lastMove">対局開始</span></div></section>
-<aside class="sidebar"><section class="panel"><h2>盤面の状態</h2><div id="phase" class="phase">Nkant 有効</div><p id="phaseText" class="sub">E〜H列では駒を取れません。</p><div class="counts"><div class="count">白の通常駒<strong id="whiteCount">16</strong></div><div class="count black">黒の通常駒<strong id="blackCount">16</strong></div></div></section>
-<section class="panel voice-panel"><h2>音声・コマンド</h2><button id="mic" class="mic">🎙 音声で指す</button><form class="voicebox" id="commandForm"><input id="command" placeholder="ヴァンサル E5へ" autocomplete="off" aria-label="移動コマンド"><button type="submit">実行</button></form><div id="voiceStatus" class="message" role="status">マイクまたは文字入力で移動。</div><p class="sub">例：A1からA3へ / カル B3へ。複数の候補がある場合は元の駒を選びます。</p><p class="sub" id="micNote">音声認識は対応ブラウザのマイク許可が必要です。音声がブラウザの認識サービスへ送信される場合があります。</p></section>
+<aside class="sidebar"><section class="panel"><div class="phase-head"><h2>盤面の状態</h2><button id="guideToggle" aria-pressed="true" class="guide-toggle">矢印 ON</button></div><div id="phase" class="phase">Nkant 有効</div><p id="phaseText" class="sub">E〜H列では駒を取れません。</p><p id="guideNote" class="guide-note">初心者：矢印は各駒の移動方向。薄い矢印は現在通れない方向。選択すると正確な合法手を表示。</p><div class="counts"><div class="count">白の通常駒<strong id="whiteCount">16</strong></div><div class="count black">黒の通常駒<strong id="blackCount">16</strong></div></div></section>
+<section class="panel voice-panel"><h2>音声・コマンド</h2><button id="mic" class="mic">🎙 音声認識 OFF · 開始</button><form class="voicebox" id="commandForm"><input id="command" placeholder="ヴァンサル E5へ" autocomplete="off" aria-label="移動コマンド"><button type="submit">実行</button></form><div id="voiceStatus" class="message" role="status">一度オンにすると対局中は連続で聞き取ります。</div><p class="sub">例：A1からA3へ / カル B3へ。複数の候補がある場合は元の駒を選びます。</p><p class="sub" id="micNote">一度マイクを許可すると対局中に聞き取りを自動再開します。オフで停止。音声がブラウザの認識サービスへ送信される場合があります。</p></section>
 <section class="panel"><h2>棋譜</h2><div id="history" class="log"><span class="sub">まだ指し手がありません。</span></div></section>
 <section class="panel"><h2>駒</h2><div class="legend" id="legend"></div><p class="sub" id="pieceRule">セルヴァは通常、Nkantの空きマスに自由に移動できます。</p></section></aside></main>
 <script>/*
@@ -144,7 +146,7 @@ function chooseCPU(st,level='normal',recent=new Map()){
  return best;
 }
 // Voice commands: accept Latin columns, kana spelling, and kanji numbers.
-const aliases=[null,['セルヴァ','セルルヴァ','セルバ','セルルバ','serlva'],['ヴァンサル','バンサル','ヴァンザル','vansar'],['ファルパン','ファーパン','farpan'],['ヤント','ジャント','jant'],['レルパン','レールパン','rerpan'],['カル','kar']];
+const aliases=[null,['セルヴァ','セルルヴァ','セルバ','セルルバ','serlva'],['ヴァンサル','バンサル','ヴァンザル','vansar'],['ファルパン','ファーパン','farpan'],['ヤント','ジャント','jant'],['レルパン','レールパン','rerpan'],['カル','軽','刈ル','狩ル','kar']];
 function parseCommand(raw){
  let text=raw.normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)),type=0;
  for(let i=1;i<aliases.length;i++)for(const a of aliases[i])if(text.includes(a)){type=i;text=text.replace(a,'');break}
@@ -257,6 +259,49 @@ const human=()=>!busy&&!gameOver&&(mode==='local'||state.turn===1);
 const tell=s=>$('voiceStatus').textContent=s;
 const pos=i=>V(xOf(i)-5.5,.085,5.5-yOf(i));
 const cellEls=[];
+let beginner=true,guideLayer=null,guideState=null,guideEnabled=null,guideCacheState=null,guideCache=new Map();
+const cardinal=[[1,0],[-1,0],[0,1],[0,-1]],diagonal=[[1,1],[-1,1],[1,-1],[-1,-1]],eight=[...cardinal,...diagonal],guideKnight=[[1,2],[-1,2],[1,-2],[-1,-2],[2,1],[-2,1],[2,-1],[-2,-1]],rerpan=[[1,2],[-1,2],[1,-2],[-1,-2]];
+function guideFor(i){
+ if(guideCacheState!==state){guideCacheState=state;guideCache=new Map()}
+ if(guideCache.has(i))return guideCache.get(i);
+ const p=state.b[i];if(!p)return [];const t=Math.abs(p),s=Math.sign(p);
+ let dirs=[],kind='step';
+ if(t===S){dirs=state.fallen?(state.fallen===s?eight:[]):cardinal;kind=state.fallen?'step':'warp'}
+ else if(t===VAN){dirs=cardinal;kind='slide'}
+ else if(t===F){dirs=eight;kind='slide'}
+ else if(t===J){dirs=guideKnight;kind='jump'}
+ else if(t===R){dirs=rerpan;kind='jump'}
+ else if(t===K)dirs=[[1,s],[-1,s],[0,-s]];
+ let possible=movesFrom(state,i,s);
+ let arr=dirs.map(([dx,dy])=>({dx,dy,kind,active:kind==='warp'?possible.length>0:possible.some(m=>{
+ const x=xOf(m.to)-xOf(i),y=yOf(m.to)-yOf(i);return kind==='slide'?Math.sign(x)===Math.sign(dx)&&Math.sign(y)===Math.sign(dy):x===dx&&y===dy
+ })}));guideCache.set(i,arr);return arr;
+}
+function addGridGuide(el,i,p){
+ const root=document.createElement('span');root.className='piece-guides '+(p>0?'guide-white':'guide-black');root.setAttribute('aria-hidden','true');
+ for(const a of guideFor(i)){let node=document.createElement('span');let m=Math.max(Math.abs(a.dx),Math.abs(a.dy));node.className='piece-arrow'+(a.active?' usable':' blocked')+(a.kind==='jump'?' jumping':'')+(a.kind==='warp'?' warping':'');node.textContent='➤';node.style.left=(50+40*a.dx/m)+'%';node.style.top=(50-40*a.dy/m)+'%';node.style.transform='translate(-50%,-50%) rotate('+Math.atan2(-a.dy,a.dx)+'rad)';root.append(node)}
+ if(Math.abs(p)===S&&state.fallen===-Math.sign(p)){let lock=document.createElement('span');lock.className='guide-lock';lock.textContent='×';root.append(lock)}
+ el.append(root);
+}
+function updateGuides3D(){
+ if(!scene)return;if(guideState===state&&guideEnabled===beginner&&guideLayer)return;
+ if(guideLayer){scene.remove(guideLayer);for(const m of guideLayer.children){m.geometry.dispose();m.material.dispose()}}
+ guideLayer=new THREE.Group();scene.add(guideLayer);guideState=state;guideEnabled=beginner;if(!beginner)return;
+ let batches=[[],[],[],[]];function tri(arr,cx,cz,ax,az,bx,bz,dx,dz){arr.push(cx+ax,.14,cz+az,cx+bx,.14,cz+bz,cx+dx,.14,cz+dz)}
+ function quad(arr,cx,cz,ax,az,bx,bz,dx,dz,ex,ez){tri(arr,cx,cz,ax,az,bx,bz,dx,dz);tri(arr,cx,cz,ax,az,dx,dz,ex,ez)}
+ for(let i=0;i<144;i++){let p=state.b[i];if(!p)continue;let center=pos(i),x=center.x,z=center.z;
+  for(const a of guideFor(i)){
+   let n=Math.hypot(a.dx,a.dy),ux=a.dx/n,uz=-a.dy/n,nx=-uz,nz=ux,m=Math.max(Math.abs(a.dx),Math.abs(a.dy)),r=.47*n/m;
+   let b=batches[(p>0?0:2)+(a.active?0:1)],base=r-.14,half=.078;
+   tri(b,x,z,ux*r,uz*r,ux*base+nx*half,uz*base+nz*half,ux*base-nx*half,uz*base-nz*half);
+   let start=base-.09,w=.021;quad(b,x,z,ux*start+nx*w,uz*start+nz*w,ux*base+nx*w,uz*base+nz*w,ux*base-nx*w,uz*base-nz*w,ux*start-nx*w,uz*start-nz*w);
+   if(a.kind==='jump'){let d=start-.055;quad(b,x,z,ux*(d-.025)+nx*w,uz*(d-.025)+nz*w,ux*d+nx*w,uz*d+nz*w,ux*d-nx*w,uz*d-nz*w,ux*(d-.025)-nx*w,uz*(d-.025)-nz*w)}
+  }
+  if(Math.abs(p)===S&&state.fallen===-Math.sign(p)){let b=batches[(p>0?0:2)];const c=.40,d=.09,w=.025;quad(b,x,z,-d-w,c-d,-d,c-d-w,d+w,c+d,d,c+d+w);quad(b,x,z,-d-w,c+d,-d,c+d+w,d+w,c-d,d,c-d-w)}
+ }
+ batches.forEach((arr,k)=>{if(!arr.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));const material=new THREE.MeshBasicMaterial({color:k<2?0xffe0a0:0xc0c0ff,transparent:true,opacity:k%2?.30:.98,side:THREE.DoubleSide,depthTest:false,depthWrite:false});const mesh=new THREE.Mesh(g,material);mesh.renderOrder=10;guideLayer.add(mesh)});
+}
+
 let drag3d=null,drag2d=null,dragHover=-1,suppressGridClick=0;
 function cleanDrag(){
  if(drag3d){const d=drag3d;d.g.position.copy(pos(d.from));drag3d=null;dirty=true}
@@ -300,7 +345,7 @@ function initGridDrag(){
 }
 
 function initGrid(){const b=$('board2d');for(let r=11;r>=0;r--){let label=document.createElement('span');label.className='axis2d';label.textContent=r+1;b.append(label);for(let x=0;x<12;x++){let t=idx(x,r),el=document.createElement('button');el.type='button';el.dataset.square=String(t);el.onclick=()=>clickSquare(t);b.append(el);cellEls[t]=el}}b.append(document.createElement('span'));for(let x=0;x<12;x++){let l=document.createElement('span');l.className='axis2d';l.textContent=String.fromCharCode(65+x);b.append(l)}}
-function drawGrid(){for(let i=0;i<144;i++){let el=cellEls[i],p=state.b[i],m=legal.find(m=>m.to===i);el.className='cell'+((xOf(i)+yOf(i))%2?' alt':'')+(!state.fallen&&nk(i)?' nk':'')+(selected===i||pending?.choices.includes(i)?' sel':'')+(last&&(last.from===i||last.to===i)?' last':'')+(m?' legal':'')+(m?.take?' capture':'')+(dragHover===i?(m?' drag-over':' drag-invalid'):'')+(drag2d?.active&&drag2d.from===i?' drag-source':'');el.replaceChildren();if(p){let a=document.createElement('span');a.className=(p>0?'pw':'pb')+(Math.abs(p)===S&&state.fallen===-Math.sign(p)?' locked':'');a.textContent=glyph[Math.abs(p)];el.append(a)}el.setAttribute('aria-label',coord(i)+(p?' '+sideName(Math.sign(p))+names[Math.abs(p)]:' 空き')+(m?' 移動可能':''));}}
+function drawGrid(){for(let i=0;i<144;i++){let el=cellEls[i],p=state.b[i],m=legal.find(m=>m.to===i);el.className='cell'+((xOf(i)+yOf(i))%2?' alt':'')+(!state.fallen&&nk(i)?' nk':'')+(selected===i||pending?.choices.includes(i)?' sel':'')+(last&&(last.from===i||last.to===i)?' last':'')+(m?' legal':'')+(m?.take?' capture':'')+(dragHover===i?(m?' drag-over':' drag-invalid'):'')+(drag2d?.active&&drag2d.from===i?' drag-source':'');el.replaceChildren();if(p){let a=document.createElement('span');a.className=(p>0?'pw':'pb')+(Math.abs(p)===S&&state.fallen===-Math.sign(p)?' locked':'');a.textContent=glyph[Math.abs(p)];el.append(a);if(beginner)addGridGuide(el,i,p)}el.setAttribute('aria-label',coord(i)+(p?' '+sideName(Math.sign(p))+names[Math.abs(p)]:' 空き')+(m?' 移動可能':''));}}
 function updateUI(){
  $('turnDot').classList.toggle('black',state.turn<0);
  $('turnLabel').textContent=gameOver?(state.winner?sideName(state.winner)+'の勝利':'引き分け'):busy?'CPU 思考中…':sideName(state.turn)+'の手番'+(mode==='cpu'?' · あなた':'');
@@ -312,10 +357,10 @@ function updateUI(){
  $('pieceRule').textContent=selected<0?pieceRules[1]:pieceRules[Math.abs(state.b[selected])];
  $('lastMove').textContent=last?coord(last.from)+' → '+coord(last.to):'対局開始';
  $('undo').disabled=stack.length===0;$('level').disabled=mode!=='cpu';
- $('mic').disabled=(!human()&&!listening)||!SpeechAPI;$('command').disabled=!human();
+ $('mic').disabled=!SpeechAPI;$('command').disabled=!human();syncVoice();$('guideToggle').setAttribute('aria-pressed',String(beginner));$('guideToggle').textContent='矢印 '+(beginner?'ON':'OFF');$('guideNote').hidden=!beginner;
  let h=$('history');h.replaceChildren();if(!log.length){let p=document.createElement('span');p.className='sub';p.textContent='まだ指し手がありません。';h.append(p)}else{log.slice(-60).forEach((s,i)=>{let d=document.createElement('div'),num=document.createElement('span');num.className='num';num.textContent=log.length-Math.min(log.length,60)+i+1+'.';d.append(num,document.createTextNode(s));h.append(d)});h.scrollTop=h.scrollHeight}
  $('result').hidden=!gameOver||performance.now()<resultAfter;if(gameOver){$('resultTitle').textContent=state.winner?sideName(state.winner)+'の勝利':'引き分け';$('resultText').textContent=state.winner?'相手のセルヴァを捕獲しました。':drawReason}
- drawGrid();updateMarks();dirty=true;
+ drawGrid();updateMarks();updateGuides3D();dirty=true;
 }
 function select(i){pending=null;selected=i;legal=movesFrom(state,i);updateUI()}
 function clickSquare(i){if(!human())return;if(pending&&pending.choices.includes(i)){const m=movesFrom(state,i).find(m=>m.to===pending.to);pending=null;if(m){commit(m);return}}
@@ -334,7 +379,7 @@ function commit(m){
  if(mode==='cpu'&&state.turn===-1&&!gameOver){busy=true;updateUI();scheduleCPU()}else{busy=false;updateUI()}
 }
 function scheduleCPU(){const run=++gen;setTimeout(()=>{if(run!==gen||gameOver||mode!=='cpu'||state.turn!==-1)return;let m=chooseCPU(state,level,reps);busy=false;if(m)commit(m);else{gameOver=true;drawReason='合法手がありません。';updateUI()}},450)}
-function resetGame(){cleanDrag();gen++;resultAfter=0;if(listening)try{recognition.abort()}catch(e){}state=initial();stack=[];log=[];reps=new Map([[posKey(state),1]]);busy=false;gameOver=false;drawReason='';last=null;selected=-1;legal=[];pending=null;mode=$('mode').value;level=$('level').value;clearAnimation();syncPieces();paintNkant();tell('新しい対局を開始しました。');updateUI()}
+function resetGame(){cleanDrag();gen++;resultAfter=0;pauseVoice();state=initial();stack=[];log=[];reps=new Map([[posKey(state),1]]);busy=false;gameOver=false;drawReason='';last=null;selected=-1;legal=[];pending=null;mode=$('mode').value;level=$('level').value;clearAnimation();syncPieces();paintNkant();tell('新しい対局を開始しました。');updateUI()}
 function undo(){if(!stack.length)return;cleanDrag();gen++;resultAfter=0;busy=false;let prev=stack.pop();if(mode==='cpu'&&prev.state.turn===-1&&stack.length)prev=stack.pop();state=prev.state;last=prev.last;log=prev.log;drawReason='';gameOver=false;selected=-1;legal=[];pending=null;reps=new Map();for(const h of [...stack,{state}]){let k=posKey(h.state);reps.set(k,(reps.get(k)||0)+1)}clearAnimation();syncPieces();paintNkant();tell('手を戻しました。');updateUI();if(mode==='cpu'&&state.turn===-1){busy=true;updateUI();scheduleCPU()}}
 function executeCommand(raw){
  if(!human())return tell('現在は操作できません。');let {type,squares}=parseCommand(raw.trim());if(!squares.length)return tell('座標が認識できません。例：ヴァンサル A3へ');
@@ -345,15 +390,61 @@ function executeCommand(raw){
  pending={to,choices:candidates.map(m=>m.from)};selected=-1;legal=[];updateUI();tell('候補：'+pending.choices.map(coord).join('・')+'。動かす駒をドラッグ、または選択してください。');
 }
 const SpeechAPI=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SpeechAPI){$('mic').onclick=()=>{
- if(listening){recognition?.stop();return}if(!human())return;
- try{recognition=new SpeechAPI();recognition.lang='ja-JP';recognition.interimResults=false;recognition.maxAlternatives=3;
- recognition.onstart=()=>{listening=true;$('mic').classList.add('listening');$('mic').textContent='● 聞き取り中…';tell('例：ヴァンサル E5へ')};
- recognition.onresult=e=>{let raw=e.results[e.resultIndex][0].transcript;$('command').value=raw;executeCommand(raw)};
- recognition.onerror=e=>{tell('音声認識：'+({ 'not-allowed':'マイクの許可が必要です。','no-speech':'音声を認識できませんでした。','network':'認識サービスに接続できません。','audio-capture':'マイクが利用できません。'}[e.error]||e.error))};
- recognition.onend=()=>{listening=false;$('mic').classList.remove('listening');$('mic').textContent='🎙 音声で指す';updateUI()};recognition.start();
- }catch(e){tell('音声認識を開始できません。文字入力をご利用ください。')}
- }}else{$('micNote').textContent='このブラウザは音声認識に非対応です。文字入力またはタップで操作できます。'}
+let voiceWanted=false,voiceTimer=null,voiceFailures=0,voiceSnapshot=null;
+function micLabel(){
+ const m=$('mic');m.classList.toggle('listening',voiceWanted);m.setAttribute('aria-pressed',String(voiceWanted));
+ m.textContent=voiceWanted?(listening?'● 音声認識 ON · 聞き取り中':'◌ 音声認識 ON · 待機中'):'🎙 音声認識 OFF · 開始';
+}
+function pauseVoice(){
+ if(voiceTimer!==null){clearTimeout(voiceTimer);voiceTimer=null}
+ const rec=recognition;recognition=null;listening=false;voiceSnapshot=null;
+ if(rec)try{rec.abort()}catch(e){}micLabel();
+}
+function stopVoice(){voiceWanted=false;pauseVoice()}
+function queueVoice(delay=300){
+ if(!voiceWanted||!SpeechAPI||document.hidden||gameOver||recognition||voiceTimer!==null)return;
+ voiceTimer=setTimeout(()=>{voiceTimer=null;startVoice()},delay);
+}
+function syncVoice(){if(!SpeechAPI)return;if(gameOver||document.hidden){if(recognition||voiceTimer!==null)pauseVoice()}else if(voiceWanted&&!recognition&&voiceTimer===null)queueVoice();micLabel()}
+function startVoice(){
+ if(!voiceWanted||!SpeechAPI||document.hidden||gameOver||recognition)return;
+ let rec;try{
+  rec=new SpeechAPI();recognition=rec;
+  rec.lang='ja-JP';rec.continuous=true;rec.interimResults=false;rec.maxAlternatives=3;voiceSnapshot=null;
+  let delay=300;
+  rec.onstart=()=>{if(rec!==recognition)return;listening=true;micLabel()};
+  rec.onspeechstart=()=>{if(rec===recognition)voiceSnapshot=human()?state:false};
+  rec.onresult=e=>{
+   if(rec!==recognition||!voiceWanted||document.hidden)return;
+   voiceFailures=0;delay=300;
+   if(!human()||voiceSnapshot===false||(voiceSnapshot&&voiceSnapshot!==state)){voiceSnapshot=null;return}
+   let raw=null,best=-1;
+   for(let i=e.resultIndex;i<e.results.length;i++){if(!e.results[i].isFinal)continue;
+    for(let a=0;a<e.results[i].length;a++){const t=e.results[i][a].transcript.trim(),p=parseCommand(t);if(!p.squares.length)continue;
+     const q=(p.type?3:0)+(p.squares.length>1?3:0)+(a===0?1:0);if(q>best){best=q;raw=t}}
+   }
+   voiceSnapshot=null;if(raw){$('command').value=raw;executeCommand(raw)}
+  };
+  rec.onerror=e=>{
+   if(rec!==recognition)return;
+   if(['not-allowed','service-not-allowed','audio-capture','language-not-supported'].includes(e.error)){stopVoice();tell('音声認識を利用できません。マイク権限やブラウザ設定を確認してください。');return}
+   if(e.error==='network'){voiceFailures++;delay=Math.min(5000,500*2**voiceFailures);if(voiceFailures>=4){stopVoice();tell('認識サービスへの接続が続けて失敗しました。もう一度オンにしてください。');return}tell('音声認識の接続を再試行します。')}
+   else if(e.error==='no-speech')delay=600;
+   else if(e.error!=='aborted'){voiceFailures++;delay=1000;if(voiceFailures>=4){stopVoice();tell('音声認識が停止しました。もう一度オンにしてください。')}}
+  };
+  rec.onend=()=>{if(rec!==recognition)return;recognition=null;listening=false;voiceSnapshot=null;micLabel();queueVoice(delay)};
+  rec.start();micLabel();
+ }catch(e){if(rec===recognition)recognition=null;stopVoice();tell('音声認識を開始できません。ボタンを押し直すか、文字入力してください。')}
+}
+if(SpeechAPI){
+ $('mic').onclick=()=>{if(voiceWanted){stopVoice();tell('音声認識をオフにしました。');return}
+  if(gameOver){tell('新しい対局を始めてください。');return}
+  voiceWanted=true;voiceFailures=0;tell('音声認識 ON。例：ヴァンサル E5へ');startVoice();micLabel();
+ };
+ document.addEventListener('visibilitychange',syncVoice);
+ window.addEventListener('pagehide',stopVoice);
+}else{$('micNote').textContent='このブラウザは音声認識に非対応です。文字入力またはタップで操作できます。'}
+$('guideToggle').onclick=()=>{beginner=!beginner;updateUI()};
 $('commandForm').onsubmit=e=>{e.preventDefault();executeCommand($('command').value)};
 $('mode').onchange=resetGame;$('level').onchange=()=>{level=$('level').value};$('restart').onclick=()=>{if(!log.length||gameOver||confirm('現在の対局を終了して、新しく始めますか？'))resetGame()};$('again').onclick=resetGame;$('undo').onclick=undo;
 for(let i=1;i<=6;i++){let e=document.createElement('span'),b=document.createElement('b');b.textContent=glyph[i];e.append(b,names[i]);$('legend').append(e)}
