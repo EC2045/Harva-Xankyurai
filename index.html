@@ -6,13 +6,13 @@
 #view canvas{cursor:grab}#view canvas:active{cursor:grabbing}.board2d,.board2d .cell{touch-action:none;user-select:none;-webkit-user-select:none}.cell.drag-source>span{opacity:.28}.cell.drag-over{outline:3px solid #adffd0;z-index:2}.cell.drag-invalid{outline:3px solid #fa8181;z-index:2}.drag-ghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-50%);display:grid;place-items:center;border:2px solid #f2dc9e;border-radius:50%;background:#ded6bf;color:#343036;box-shadow:0 9px 16px #0009;line-height:1}.drag-ghost.pb{background:#202747;color:#c5baff;border-color:#8f87e9}
 
 .brand{font-size:clamp(17px,2.5vw,28px)}.phase-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}.phase-head h2{margin:0}.guide-toggle{font-size:11px;padding:6px 8px;white-space:nowrap}.guide-note{color:#c1d5be;font-size:11px;line-height:1.55;margin:5px 0 10px}.voicebox button{flex-shrink:0;white-space:nowrap}.piece-guides{position:absolute;inset:0;pointer-events:none;z-index:3;display:block}.piece-arrow{position:absolute;display:block;font-size:clamp(7px,1.1vw,12px);line-height:1;font-weight:900;filter:drop-shadow(0 0 1px #10131b);transform-origin:center;white-space:nowrap}.guide-white .piece-arrow,.guide-white .guide-lock{color:#ffe0a0}.guide-black .piece-arrow,.guide-black .guide-lock{color:#c4c3ff}.piece-arrow.blocked{opacity:.34}.piece-arrow.jumping{font-style:italic}.piece-arrow.warping{filter:drop-shadow(0 0 2px #f5b5ff)}.guide-lock{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:14px;font-weight:900;line-height:1}.cell .piece-guides{aspect-ratio:unset;width:100%;border-radius:0;background:none;box-shadow:none;border:none}
-</style></head><body>
+.voice-head{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:10px}.voice-head h2{margin:0}.voice-head select{padding:6px 8px;font-size:11px;max-width:54%}</style></head><body>
 <header><div class="brand">HARVA-XANKYURAI<small>ハルヴァジャンキュライ</small></div><div class="toolbar"><select id="mode" aria-label="対戦モード"><option value="cpu">CPU対戦</option><option value="local">2人対戦</option></select><select id="level" aria-label="CPU難易度"><option value="easy">初級</option><option value="normal" selected>中級</option><option value="hard">上級</option></select><button id="undo">一手戻す</button><button class="primary" id="restart">新しい対局</button></div></header>
 <main><section class="play"><div class="status"><div><i id="turnDot" class="turn-dot"></i><strong id="turnLabel">白の手番</strong></div><span id="turnMeta">第1手</span></div>
 <div class="stage" id="stage"><div id="view"></div><div id="grid2d" hidden><div class="board2d" id="board2d"></div></div><div class="error" id="renderError" hidden>3D描画が利用できないため、2D盤面を表示しています。</div><div id="result" class="modal" hidden><h2 id="resultTitle"></h2><p id="resultText" class="sub"></p><button class="primary" id="again">もう一度</button></div><div class="stage-tools"><span class="hint">駒をドラッグ、またはタップして移動</span><div class="group"><button id="viewMode" aria-pressed="false">2D</button><button id="angle">視点</button><button id="zoomOut" aria-label="縮小">−</button><button id="zoomIn" aria-label="拡大">＋</button><button id="resetView" aria-label="視点リセット">↺</button></div></div></div>
 <div class="status"><span id="selectedMeta">駒をドラッグ、または選択してください</span><span id="lastMove">対局開始</span></div></section>
 <aside class="sidebar"><section class="panel"><div class="phase-head"><h2>盤面の状態</h2><button id="guideToggle" aria-pressed="true" class="guide-toggle">矢印 ON</button></div><div id="phase" class="phase">Nkant 有効</div><p id="phaseText" class="sub">E〜H列では駒を取れません。</p><p id="guideNote" class="guide-note">初心者：矢印は各駒の移動方向。薄い矢印は現在通れない方向。選択すると正確な合法手を表示。</p><div class="counts"><div class="count">白の通常駒<strong id="whiteCount">16</strong></div><div class="count black">黒の通常駒<strong id="blackCount">16</strong></div></div></section>
-<section class="panel voice-panel"><h2>音声・コマンド</h2><button id="mic" class="mic">🎙 音声認識 OFF · 開始</button><form class="voicebox" id="commandForm"><input id="command" placeholder="ヴァンサル E5へ" autocomplete="off" aria-label="移動コマンド"><button type="submit">実行</button></form><div id="voiceStatus" class="message" role="status">一度オンにすると対局中は連続で聞き取ります。</div><p class="sub">例：A1からA3へ / カル B3へ。複数の候補がある場合は元の駒を選びます。</p><p class="sub" id="micNote">一度マイクを許可すると対局中に聞き取りを自動再開します。オフで停止。音声がブラウザの認識サービスへ送信される場合があります。</p></section>
+<section class="panel voice-panel"><div class="voice-head"><h2>音声・コマンド</h2><select id="voiceLang" aria-label="音声認識言語"><option value="ja-JP">日本語</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option></select></div><button id="mic" class="mic">🎙 音声認識 OFF · 開始</button><form class="voicebox" id="commandForm"><input id="command" placeholder="ヴァンサル E5へ" autocomplete="off" aria-label="移動コマンド"><button type="submit">実行</button></form><div id="voiceStatus" class="message" role="status">一度オンにすると対局中は連続で聞き取ります。</div><p class="sub" id="voiceExample">例：A1からA3へ / カル B3へ。複数候補の場合は移動元の座標を続けて言えます。</p><p class="sub" id="micNote">一度マイクを許可すると対局中に聞き取りを自動再開します。オフで停止。音声がブラウザの認識サービスへ送信される場合があります。</p></section>
 <section class="panel"><h2>棋譜</h2><div id="history" class="log"><span class="sub">まだ指し手がありません。</span></div></section>
 <section class="panel"><h2>駒</h2><div class="legend" id="legend"></div><p class="sub" id="pieceRule">セルヴァは通常、Nkantの空きマスに自由に移動できます。</p></section></aside></main>
 <script>/*
@@ -146,16 +146,27 @@ function chooseCPU(st,level='normal',recent=new Map()){
  return best;
 }
 // Voice commands: accept Latin columns, kana spelling, and kanji numbers.
-const aliases=[null,['セルヴァ','セルルヴァ','セルバ','セルルバ','serlva'],['ヴァンサル','バンサル','ヴァンザル','vansar'],['ファルパン','ファーパン','farpan'],['ヤント','ジャント','jant'],['レルパン','レールパン','rerpan'],['カル','軽','刈ル','狩ル','kar']];
+const aliases=[null,['セルヴァ','セルルヴァ','セルバ','セルルバ'],['ヴァンサル','バンサル','ヴァンザル'],['ファルパン','ファーパン'],['ヤント','ジャント'],['レルパン','レールパン'],['カル','軽','刈ル','狩ル']];
+const englishAliases=[null,['serlva','serl va','selva','serva','sel va','sir va','king'],['vansar','van sar','van sir','vans are','rook'],['farpan','far pan','far pen','queen'],['jant','yant','knight'],['rerpan','rer pan','rear pan','rare pan','shogi knight','lance knight'],['kar','car','karr','pawn']];
+const spokenColumns={a:'ay alpha',b:'bee bravo',c:'see sea cee charlie',d:'dee delta',e:'ee echo',f:'ef eff foxtrot',g:'gee golf',h:'aitch haitch hotel',i:'eye india',j:'jay juliet juliett',k:'kay kilo',l:'el ell lima'};
+const spokenRanks={1:'one won',2:'two too to',3:'three tree',4:'four for fore',5:'five',6:'six',7:'seven',8:'eight ate',9:'nine',10:'ten',11:'eleven',12:'twelve'};
 function parseCommand(raw){
  let text=raw.normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)),type=0;
- for(let i=1;i<aliases.length;i++)for(const a of aliases[i])if(text.includes(a)){type=i;text=text.replace(a,'');break}
- text=text.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60));
- const letters=[['エイチ','エッチ','えいち','h'],['ディー','ディ','d'],['ジェー','ジェイ','j'],['ジー','ジィ','g'],['エー','エイ','a'],['ビー','ビィ','b'],['シー','シィ','c'],['イー','イィ','e'],['エフ','f'],['アイ','i'],['ケー','ケイ','k'],['エル','l']];
+ outer:for(let i=1;i<aliases.length;i++)for(const a of aliases[i])if(text.includes(a)){type=i;text=text.replace(a,' ');break outer}
+ if(!type){
+  const entries=englishAliases.flatMap((group,i)=>(group||[]).map(a=>({a,i}))).sort((a,b)=>b.a.length-a.a.length);
+  for(const {a,i} of entries){let re=new RegExp('(^|[^a-z])'+a.replace(/ /g,'[\\s-]+')+'(?=$|[^a-z])','i');if(re.test(text)){type=i;text=text.replace(re,'$1 ');break}}
+ }
+ const letters=[['エイチ','エッチ','h'],['ディー','ディ','d'],['ジェー','ジェイ','j'],['ジー','ジィ','g'],['エー','エイ','a'],['ビー','ビィ','b'],['シー','シィ','c'],['イー','イィ','e'],['エフ','f'],['アイ','i'],['ケー','ケイ','k'],['エル','l']];
  for(const arr of letters){let l=arr[arr.length-1];for(let k=0;k<arr.length-1;k++)text=text.replaceAll(arr[k],l)}
  const nums=[['十二','ジュウニ','12'],['十一','ジュウイチ','11'],['十','ジュウ','10'],['一','イチ','1'],['二','ニ','2'],['三','サン','3'],['四','ヨン','シ','4'],['五','ゴ','5'],['六','ロク','6'],['七','ナナ','シチ','7'],['八','ハチ','8'],['九','キュウ','ク','9']];
  for(const a of nums){for(let k=0;k<a.length-1;k++)text=text.replaceAll(a[k],a[a.length-1])}
- let squares=[];for(const m of text.matchAll(/([a-l])\s*(1[0-2]|[1-9])(?!\d)/g))squares.push(idx(m[1].charCodeAt(0)-97,Number(m[2])-1));
+ const cols={},ranks={};
+ for(const [col,words] of Object.entries(spokenColumns)){cols[col]=col;for(const word of words.split(' '))cols[word]=col}
+ for(const [rank,words] of Object.entries(spokenRanks)){ranks[rank]=Number(rank);for(const word of words.split(' '))ranks[word]=Number(rank)}
+ const colPat=Object.keys(cols).sort((a,b)=>b.length-a.length).join('|'), rankPat=Object.keys(ranks).sort((a,b)=>b.length-a.length).join('|');
+ let squares=[],regex=new RegExp('(^|[^a-z0-9])('+colPat+')[\\s.\\-]*('+rankPat+')(?=$|[^a-z0-9])','gi');
+ for(const m of text.matchAll(regex))squares.push(idx(cols[m[2]].charCodeAt(0)-97,ranks[m[3]]-1));
  return {type,squares};
 }
 </script>
@@ -383,6 +394,7 @@ function resetGame(){cleanDrag();gen++;resultAfter=0;pauseVoice();state=initial(
 function undo(){if(!stack.length)return;cleanDrag();gen++;resultAfter=0;busy=false;let prev=stack.pop();if(mode==='cpu'&&prev.state.turn===-1&&stack.length)prev=stack.pop();state=prev.state;last=prev.last;log=prev.log;drawReason='';gameOver=false;selected=-1;legal=[];pending=null;reps=new Map();for(const h of [...stack,{state}]){let k=posKey(h.state);reps.set(k,(reps.get(k)||0)+1)}clearAnimation();syncPieces();paintNkant();tell('手を戻しました。');updateUI();if(mode==='cpu'&&state.turn===-1){busy=true;updateUI();scheduleCPU()}}
 function executeCommand(raw){
  if(!human())return tell('現在は操作できません。');let {type,squares}=parseCommand(raw.trim());if(!squares.length)return tell('座標が認識できません。例：ヴァンサル A3へ');
+ if(pending&&squares.length===1&&pending.choices.includes(squares[0])&&(!type||Math.abs(state.b[squares[0]])===type)){let move=movesFrom(state,squares[0]).find(m=>m.to===pending.to);if(move){commit(move);return}}
  let to=squares[squares.length-1];let candidates=allMoves(state).filter(m=>m.to===to&&(!type||Math.abs(state.b[m.from])===type));
  if(squares.length>1)candidates=candidates.filter(m=>m.from===squares[0]);else if(selected>=0&&candidates.some(m=>m.from===selected))candidates=candidates.filter(m=>m.from===selected);
  if(!candidates.length){tell(coord(to)+'へ移動できる駒がありません。');return}
@@ -410,7 +422,7 @@ function startVoice(){
  if(!voiceWanted||!SpeechAPI||document.hidden||gameOver||recognition)return;
  let rec;try{
   rec=new SpeechAPI();recognition=rec;
-  rec.lang='ja-JP';rec.continuous=true;rec.interimResults=false;rec.maxAlternatives=3;voiceSnapshot=null;
+  rec.lang=$('voiceLang').value||'ja-JP';rec.continuous=true;rec.interimResults=false;rec.maxAlternatives=3;voiceSnapshot=null;
   let delay=300;
   rec.onstart=()=>{if(rec!==recognition)return;listening=true;micLabel()};
   rec.onspeechstart=()=>{if(rec===recognition)voiceSnapshot=human()?state:false};
@@ -421,7 +433,9 @@ function startVoice(){
    let raw=null,best=-1;
    for(let i=e.resultIndex;i<e.results.length;i++){if(!e.results[i].isFinal)continue;
     for(let a=0;a<e.results[i].length;a++){const t=e.results[i][a].transcript.trim(),p=parseCommand(t);if(!p.squares.length)continue;
-     const q=(p.type?3:0)+(p.squares.length>1?3:0)+(a===0?1:0);if(q>best){best=q;raw=t}}
+     const to=p.squares[p.squares.length-1];let matches=allMoves(state).filter(m=>m.to===to&&(!p.type||Math.abs(state.b[m.from])===p.type)&& (p.squares.length<2||m.from===p.squares[0]));
+     const sourceChoice=pending&&p.squares.length===1&&pending.choices.includes(to);
+     const q=(p.type?7:0)+(p.squares.length>1?12:0)+(a===0?2:0)+(matches.length||sourceChoice?2:0);if(q>best){best=q;raw=t}}
    }
    voiceSnapshot=null;if(raw){$('command').value=raw;executeCommand(raw)}
   };
@@ -439,11 +453,18 @@ function startVoice(){
 if(SpeechAPI){
  $('mic').onclick=()=>{if(voiceWanted){stopVoice();tell('音声認識をオフにしました。');return}
   if(gameOver){tell('新しい対局を始めてください。');return}
-  voiceWanted=true;voiceFailures=0;tell('音声認識 ON。例：ヴァンサル E5へ');startVoice();micLabel();
+  voiceWanted=true;voiceFailures=0;tell($('voiceLang').value?.startsWith('en')?'音声認識 ON · Example: Move Vansar to E5':'音声認識 ON。例：ヴァンサル E5へ');startVoice();micLabel();
  };
  document.addEventListener('visibilitychange',syncVoice);
  window.addEventListener('pagehide',stopVoice);
 }else{$('micNote').textContent='このブラウザは音声認識に非対応です。文字入力またはタップで操作できます。'}
+$('voiceLang').onchange=()=>{
+ const isEnglish=$('voiceLang').value.startsWith('en');
+ $('voiceExample').textContent=isEnglish?'Example: Move Vansar to E5 / B2 to A3 / Kar to B3. 複数候補の場合は移動元の座標を続けて言えます。':'例：A1からA3へ / カル B3へ。複数候補の場合は移動元の座標を続けて言えます。';
+ $('command').placeholder=isEnglish?'Move Vansar to E5':'ヴァンサル E5へ';
+ if(voiceWanted){pauseVoice();voiceFailures=0;startVoice();micLabel()}
+ tell(isEnglish?'英語認識に切り替えました。':'日本語認識に切り替えました。');
+};
 $('guideToggle').onclick=()=>{beginner=!beginner;updateUI()};
 $('commandForm').onsubmit=e=>{e.preventDefault();executeCommand($('command').value)};
 $('mode').onchange=resetGame;$('level').onchange=()=>{level=$('level').value};$('restart').onclick=()=>{if(!log.length||gameOver||confirm('現在の対局を終了して、新しく始めますか？'))resetGame()};$('again').onclick=resetGame;$('undo').onclick=undo;
