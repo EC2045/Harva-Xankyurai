@@ -6,11 +6,11 @@
 #view canvas{cursor:grab}#view canvas:active{cursor:grabbing}.board2d,.board2d .cell{touch-action:none;user-select:none;-webkit-user-select:none}.cell.drag-source>span{opacity:.28}.cell.drag-over{outline:3px solid #adffd0;z-index:2}.cell.drag-invalid{outline:3px solid #fa8181;z-index:2}.drag-ghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-50%);display:grid;place-items:center;border:2px solid #f2dc9e;border-radius:50%;background:#ded6bf;color:#343036;box-shadow:0 9px 16px #0009;line-height:1}.drag-ghost.pb{background:#202747;color:#c5baff;border-color:#8f87e9}
 
 .brand{font-size:clamp(17px,2.5vw,28px)}.phase-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}.phase-head h2{margin:0}.guide-toggle{font-size:11px;padding:6px 8px;white-space:nowrap}.guide-note{color:#c1d5be;font-size:11px;line-height:1.55;margin:5px 0 10px}.voicebox button{flex-shrink:0;white-space:nowrap}.piece-guides{position:absolute;inset:0;pointer-events:none;z-index:3;display:block}.piece-arrow{position:absolute;display:block;font-size:clamp(7px,1.1vw,12px);line-height:1;font-weight:900;filter:drop-shadow(0 0 1px #10131b);transform-origin:center;white-space:nowrap}.guide-white .piece-arrow,.guide-white .guide-lock{color:#ffe0a0}.guide-black .piece-arrow,.guide-black .guide-lock{color:#c4c3ff}.piece-arrow.blocked{opacity:.34}.piece-arrow.jumping{font-style:italic}.piece-arrow.warping{filter:drop-shadow(0 0 2px #f5b5ff)}.guide-lock{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:14px;font-weight:900;line-height:1}.cell .piece-guides{aspect-ratio:unset;width:100%;border-radius:0;background:none;box-shadow:none;border:none}
-.voice-head{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:10px}.voice-head h2{margin:0}.voice-head select{padding:6px 8px;font-size:11px;max-width:54%}</style><link rel="stylesheet" href="play.css?v=2"></head><body>
+.voice-head{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:10px}.voice-head h2{margin:0}.voice-head select{padding:6px 8px;font-size:11px;max-width:54%}</style><link rel="stylesheet" href="play.css?v=3"></head><body>
 <header><div class="brand">HARVA-XANKYURAI<small>ハルヴァジャンキュライ</small></div><div class="toolbar"><select id="mode" aria-label="対戦モード"><option value="cpu">CPU対戦</option><option value="local">同じ端末で2人</option><option value="online" hidden disabled>オンライン対戦</option></select><select id="level" aria-label="CPU難易度"><option value="easy">初級</option><option value="normal" selected>中級</option><option value="hard">上級</option></select><button id="undo">一手戻す</button><button class="primary" id="restart">新しい対局</button></div></header>
 <main><nav class="play-nav" aria-label="遊び方">
 <div class="nav-copy"><span class="nav-mark" aria-hidden="true">✦</span><p><strong>ハルヴァジャンキュライ</strong><br><span>12×12の盤で、相手のセルヴァを捕まえる。</span></p></div>
-<div class="nav-actions"><button id="lessonOpen" type="button">レッスン</button><button class="primary" id="onlineOpen" type="button">オンライン対戦</button></div>
+<div class="nav-actions"><a id="lessonOpen" href="lessons/" rel="noopener">レッスン</a><button class="primary" id="onlineOpen" type="button">オンライン対戦</button></div>
 </nav><section class="play"><div class="status"><div><i id="turnDot" class="turn-dot"></i><strong id="turnLabel">白の手番</strong></div><span id="turnMeta">第1手</span></div>
 <div id="matchBanner" class="match-banner" hidden>
 <p><strong id="matchTitle"></strong><span id="matchStatus" role="status"></span></p>
@@ -38,58 +38,6 @@
   <div class="room-actions"><button id="leaveMatch" type="button">退出する</button><button class="primary" id="returnBoard" type="button">盤面に戻る</button></div>
  </div>
  <p id="onlineNotice" role="status" class="online-notice"></p>
-</dialog>
-<dialog id="lessonDialog" class="play-dialog lesson-dialog" aria-labelledby="lessonHeading">
-  <div class="dialog-head">
-    <h2 id="lessonHeading">対局レッスン</h2>
-    <button class="dialog-close" type="button" data-close="lessonDialog" aria-label="閉じる">×</button>
-  </div>
-  <section id="lessonCourse" class="lesson-course" aria-labelledby="courseTitle">
-    <div class="course-intro">
-      <h3 id="courseTitle" tabindex="-1">駒の動きから、2手先の勝ち筋まで。</h3>
-      <p id="courseProgressText"></p>
-      <progress id="courseProgress" aria-label="コースの進捗"></progress>
-      <div class="course-actions">
-        <button id="courseContinue" class="primary" type="button"></button>
-        <button id="courseReview" type="button" hidden></button>
-      </div>
-      <p id="courseNotice" role="status" hidden></p>
-    </div>
-    <div id="lessonUnits" class="lesson-units"></div>
-    <details class="lesson-reference">
-      <summary>対局ルールを確認する</summary>
-      <ol>
-        <li>白から交互に1手ずつ指します。合法な移動先に相手の駒がいれば捕獲できます。</li>
-        <li>NkantはE〜H列です。どの駒も入れますが、Nkant内で相手の通常駒を取れるのはカルだけです。Nkantがある間は、どこでもセルヴァを捕獲できません。</li>
-        <li>片方の通常駒が全滅するとNkantが消滅します。全滅した側のセルヴァは全方向に1マス動けます。全滅させた側のセルヴァはその場に固定されます。</li>
-        <li>相手のセルヴァを取ると勝ちです。同じ局面が3回、捕獲なしで120手、または合法手がない場合は引き分けです。</li>
-      </ol>
-    </details>
-  </section>
-  <section id="lessonExercise" class="lesson-exercise" aria-labelledby="lessonTitle" hidden>
-    <div class="lesson-toolbar">
-      <button id="lessonBack" type="button">‹ コースに戻る</button>
-      <span id="lessonPosition"></span>
-    </div>
-    <progress id="lessonProgress" aria-label="ユニットの進捗"></progress>
-    <div class="lesson-task">
-      <h3 id="lessonTitle" tabindex="-1"></h3>
-      <p id="lessonPrompt"></p>
-    </div>
-    <div id="lessonBoardArea" class="lesson-board-area" hidden>
-      <div class="lesson-board-info"><span id="lessonTurn"></span><span id="lessonPhase"></span></div>
-      <div id="lessonBoard" class="lesson-board" role="group" aria-label="練習盤" aria-describedby="lessonPrompt"></div>
-      <p id="lessonMoveLine"></p>
-    </div>
-    <div id="lessonOptions" class="lesson-options" role="group" aria-label="答えの候補" hidden></div>
-    <p id="lessonHintText" class="lesson-hint" hidden></p>
-    <div id="lessonFeedback" class="lesson-feedback" role="status" aria-atomic="true" hidden></div>
-    <div class="lesson-actions">
-      <button id="lessonHint" type="button">ヒント</button>
-      <button id="lessonReset" type="button" hidden>盤面を戻す</button>
-      <button id="lessonNext" class="primary" type="button" hidden>次へ</button>
-    </div>
-  </section>
 </dialog>
 <script>/*
 Three.js — Copyright 2010-2023 Three.js Authors
@@ -585,5 +533,5 @@ $('viewMode').onclick=()=>setView(!view2d);$('angle').onclick=()=>{angle=(angle+
 initGrid();initGridDrag();try{init3D();setView(false)}catch(e){console.error(e);renderer=null;$('renderError').hidden=false;setView(true)}
 new ResizeObserver(resize).observe($('stage'));updateUI();
 </script>
-<script src="play.js?v=2"></script>
+<script src="play.js?v=3"></script>
 </body></html>

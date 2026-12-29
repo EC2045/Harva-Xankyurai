@@ -17,6 +17,10 @@ const assets = new Map([
   ['/rules.js', ['rules.js', 'text/javascript']],
   ['/play.js', ['play.js', 'text/javascript']],
   ['/play.css', ['play.css', 'text/css']],
+  ['/lessons/', ['lessons/index.html', 'text/html']],
+  ['/lessons/index.html', ['lessons/index.html', 'text/html']],
+  ['/lessons/course.css', ['lessons/course.css', 'text/css']],
+  ['/lessons/course.js', ['lessons/course.js', 'text/javascript']],
 ]);
 
 class RequestError extends Error {
@@ -236,6 +240,10 @@ function createGameServer({ trustProxy = false, now = Date.now } = {}) {
         sweep();
         limitRequests(req, 'api', 650);
         return send(res, 200, await api(req, path));
+      }
+      if (path === '/lessons' && ['GET', 'HEAD'].includes(req.method)) {
+        res.writeHead(308, { Location: '/lessons/' });
+        return res.end();
       }
       const asset = assets.get(path);
       if (!asset || !['GET', 'HEAD'].includes(req.method)) {
