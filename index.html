@@ -11,7 +11,7 @@
 <main><section class="play"><div class="status"><div><i id="turnDot" class="turn-dot"></i><strong id="turnLabel">白の手番</strong></div><span id="turnMeta">第1手</span></div>
 <div class="stage" id="stage"><div id="view"></div><div id="grid2d" hidden><div class="board2d" id="board2d"></div></div><div class="error" id="renderError" hidden>3D描画が利用できないため、2D盤面を表示しています。</div><div id="result" class="modal" hidden><h2 id="resultTitle"></h2><p id="resultText" class="sub"></p><button class="primary" id="again">もう一度</button></div><div class="stage-tools"><span class="hint">駒をドラッグ、またはタップして移動</span><div class="group"><button id="viewMode" aria-pressed="false">2D</button><button id="angle">視点</button><button id="zoomOut" aria-label="縮小">−</button><button id="zoomIn" aria-label="拡大">＋</button><button id="resetView" aria-label="視点リセット">↺</button></div></div></div>
 <div class="status"><span id="selectedMeta">駒をドラッグ、または選択してください</span><span id="lastMove">対局開始</span></div></section>
-<aside class="sidebar"><section class="panel"><div class="phase-head"><h2>盤面の状態</h2><button id="guideToggle" aria-pressed="true" class="guide-toggle">矢印 ON</button></div><div id="phase" class="phase">Nkant 有効</div><p id="phaseText" class="sub">E〜H列では駒を取れません。</p><p id="guideNote" class="guide-note">初心者：矢印は各駒の移動方向。薄い矢印は現在通れない方向。選択すると正確な合法手を表示。</p><div class="counts"><div class="count">白の通常駒<strong id="whiteCount">16</strong></div><div class="count black">黒の通常駒<strong id="blackCount">16</strong></div></div></section>
+<aside class="sidebar"><section class="panel"><div class="phase-head"><h2>盤面の状態</h2><button id="guideToggle" aria-pressed="true" class="guide-toggle">矢印 ON</button></div><div id="phase" class="phase">Nkant 有効</div><p id="phaseText" class="sub">E〜H列ではカルだけが相手の通常駒を取れます。セルヴァは保護されます。</p><p id="guideNote" class="guide-note">初心者：矢印は各駒の移動方向。薄い矢印は現在通れない方向。選択すると正確な合法手を表示。</p><div class="counts"><div class="count">白の通常駒<strong id="whiteCount">16</strong></div><div class="count black">黒の通常駒<strong id="blackCount">16</strong></div></div></section>
 <section class="panel voice-panel"><div class="voice-head"><h2>音声・コマンド</h2><select id="voiceLang" aria-label="音声認識言語"><option value="ja-JP">日本語</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option></select></div><button id="mic" class="mic">🎙 音声認識 OFF · 開始</button><form class="voicebox" id="commandForm"><input id="command" placeholder="ヴァンサル E5へ" autocomplete="off" aria-label="移動コマンド"><button type="submit">実行</button></form><div id="voiceStatus" class="message" role="status">一度オンにすると対局中は連続で聞き取ります。</div><p class="sub" id="voiceExample">例：A1からA3へ / カル B3へ。複数候補の場合は移動元の座標を続けて言えます。</p><p class="sub" id="micNote">一度マイクを許可すると対局中に聞き取りを自動再開します。オフで停止。音声がブラウザの認識サービスへ送信される場合があります。</p></section>
 <section class="panel"><h2>棋譜</h2><div id="history" class="log"><span class="sub">まだ指し手がありません。</span></div></section>
 <section class="panel"><h2>駒</h2><div class="legend" id="legend"></div><p class="sub" id="pieceRule">セルヴァは通常、Nkantの空きマスに自由に移動できます。</p></section></aside></main>
@@ -65,7 +65,8 @@ function movesFrom(st,i,who=st.turn){
  if(st.winner)return[]; const b=st.b,p=b[i];if(!p||Math.sign(p)!==who)return[];
  const type=Math.abs(p),x=xOf(i),y=yOf(i),out=[];
  function add(t){const q=b[t]; if(q&&Math.sign(q)===who)return false;
- if(q&&!st.fallen&&nk(t))return false;
+ // Kar can capture ordinary pieces inside Nkant; Serlva is still protected.
+ if(q&&!st.fallen&&nk(t)&&type!==K)return false;
  if(q&&Math.abs(q)===S&&!st.fallen)return false;
  out.push({from:i,to:t,take:q});return true}
  if(type===S){
@@ -265,7 +266,7 @@ function disposeGroup(g){const gs=new Set(),ms=new Set();g.traverse(o=>{if(o.geo
 <script>const $=id=>document.getElementById(id);
 let state=initial(),selected=-1,legal=[],log=[],stack=[],reps=new Map([[posKey(state),1]]),mode='cpu',level='normal',busy=false,gameOver=false,drawReason='',gen=0,last=null,pending=null,view2d=false,resultAfter=0;
 let renderer=null,scene=null,camera=null,boardTiles=null,visuals=new Map(),templates=new Map(),marks=null,shards=[],motion=null,dirty=true,angle=0,zoom=1,recognition=null,listening=false;
-const pieceRules=['','通常：Nkant内の空きマスへ瞬間移動。終盤：全滅した側は全方向1マス、全滅させた側は固定。','縦横に任意の距離。飛び越え不可。','縦横斜めに任意の距離。隣接する駒1個のみ飛び越え可。','L字に移動。途中の駒を飛び越え可。','前後2マス＋横1マス。途中の駒を飛び越え可。','前方斜め1マス、または真後ろ1マス。'];
+const pieceRules=['','通常：Nkant内の空きマスへ瞬間移動。終盤：全滅した側は全方向1マス、全滅させた側は固定。','縦横に任意の距離。飛び越え不可。','縦横斜めに任意の距離。隣接する駒1個のみ飛び越え可。','L字に移動。途中の駒を飛び越え可。','前後2マス＋横1マス。途中の駒を飛び越え可。','前方斜め1マス、または真後ろ1マス。Nkant内でもセルヴァ以外の相手駒を取れる唯一の駒。'];
 const human=()=>!busy&&!gameOver&&(mode==='local'||state.turn===1);
 const tell=s=>$('voiceStatus').textContent=s;
 const pos=i=>V(xOf(i)-5.5,.085,5.5-yOf(i));
@@ -363,7 +364,7 @@ function updateUI(){
  $('turnMeta').textContent='第'+(log.length+1)+'手';
  $('whiteCount').textContent=state.b.filter(p=>p>1).length;$('blackCount').textContent=state.b.filter(p=>p< -1).length;
  $('phase').textContent=state.fallen?'Nkant 消滅':'Nkant 有効';$('phase').classList.toggle('broken',!!state.fallen);
- $('phaseText').textContent=state.fallen?sideName(state.fallen)+'セルヴァ：全方向1マス ／ '+sideName(-state.fallen)+'セルヴァ：移動不能':'E〜H列への捕獲は禁止。全ての駒が進入できます。';
+ $('phaseText').textContent=state.fallen?sideName(state.fallen)+'セルヴァ：全方向1マス ／ '+sideName(-state.fallen)+'セルヴァ：移動不能':'E〜H列ではカルだけが相手の通常駒を取れます。セルヴァは保護されます。全ての駒が進入できます。';
  $('selectedMeta').textContent=selected<0?'駒をドラッグ、または選択してください':names[Math.abs(state.b[selected])]+' '+coord(selected)+' · '+legal.length+'手';
  $('pieceRule').textContent=selected<0?pieceRules[1]:pieceRules[Math.abs(state.b[selected])];
  $('lastMove').textContent=last?coord(last.from)+' → '+coord(last.to):'対局開始';
