@@ -172,7 +172,7 @@ function createLessonBoard3D(container, onSquare, onUnavailable) {
     updatePieces(board.position);
     for (const [i, { tile, marker, alternate }] of squares) {
       const color = i === board.selected ? palette.selected : i === board.goal ? palette.target :
-        board.last.includes(i) ? palette.last : !board.position.fallen && nk(i) ? palette.neutral : palette.plain;
+        board.last.includes(i) ? palette.last : !board.position.fallen && inNhar(i) ? palette.neutral : palette.plain;
       tile.material.color.setHex(color[alternate]);
       marker.visible = board.showMoves && legalDestinations.has(i);
       marker.material.color.setHex(board.position.b[i] ? 0xffbd90 : 0xb2f2c5);

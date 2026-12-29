@@ -80,3 +80,26 @@ test('an abandoned game frees a slot and the remaining player sees why it ended'
   assert.equal(report.room.phase, 'closed');
   assert.match(report.room.closed, /接続/);
 });
+
+test('online games accept a safe Rerpan capture inside Nhar when no outside capture exists', async t => {
+  const call = await setup(t);
+  const white = await call('match', {});
+  const black = await call('match', {});
+  const square = coordinate => (Number(coordinate.slice(1)) - 1) * 12 + coordinate.charCodeAt(0) - 65;
+  const sequence = [
+    ['C1', 'D3'], ['D11', 'E10'],
+    ['D3', 'E5'], ['E10', 'F9'],
+    ['C2', 'D3'], ['F9', 'E8'],
+    ['J1', 'I3'], ['E8', 'F7'],
+    ['E5', 'F7'],
+  ];
+  for (const [ply, [from, to]] of sequence.entries()) {
+    const player = ply % 2 === 0 ? white : black;
+    const result = await call('move', { from: square(from), to: square(to), ply }, player.token);
+    assert.equal(result.status, 200, from + ' → ' + to);
+  }
+  const { room } = await call('room', undefined, black.token);
+  assert.equal(room.moves.at(-1).take, -6);
+  assert.equal(room.state.b[square('F7')], 5);
+  assert.equal(room.state.fallen, 0);
+});

@@ -35,10 +35,10 @@
 <button id="matchRoom" type="button">ルーム詳細</button>
 </div><div class="stage" id="stage"><div id="view"></div><div id="grid2d" hidden><div class="board2d" id="board2d"></div></div><div class="error" id="renderError" hidden>3D描画が利用できないため、2D盤面を表示しています。</div><div id="result" class="modal" hidden><h2 id="resultTitle"></h2><p id="resultText" class="sub"></p><button class="primary" id="again">もう一度</button></div><div class="stage-tools"><span class="hint">駒をドラッグ、またはタップして移動</span><div class="group"><button id="viewMode" aria-pressed="false">2D</button><button id="angle">視点</button><button id="zoomOut" aria-label="縮小">−</button><button id="zoomIn" aria-label="拡大">＋</button><button id="resetView" aria-label="視点リセット">↺</button></div></div></div>
 <div class="status"><span id="selectedMeta">駒をドラッグ、または選択してください</span><span id="lastMove">対局開始</span></div></section>
-<aside class="sidebar"><section class="panel"><div class="phase-head"><h2>盤面の状態</h2><button id="guideToggle" aria-pressed="true" class="guide-toggle">矢印 ON</button></div><div id="phase" class="phase">Nkant 有効</div><p id="phaseText" class="sub">E〜H列ではカルだけが相手の通常駒を取れます。セルヴァは保護されます。</p><p id="guideNote" class="guide-note">初心者：矢印は各駒の移動方向。薄い矢印は現在通れない方向。選択すると正確な合法手を表示。</p><div class="counts"><div class="count">白の通常駒<strong id="whiteCount">16</strong></div><div class="count black">黒の通常駒<strong id="blackCount">16</strong></div></div></section>
+<aside class="sidebar"><section class="panel"><div class="phase-head"><h2>盤面の状態</h2><button id="guideToggle" aria-pressed="true" class="guide-toggle">矢印 ON</button></div><div id="phase" class="phase">Nhar 有効</div><p id="phaseText" class="sub">E〜H列ではカルと、条件を満たしたレルパンが通常駒を取れます。</p><p id="guideNote" class="guide-note">初心者：矢印は各駒の移動方向。薄い矢印は現在通れない方向。選択すると正確な合法手を表示。</p><div class="counts"><div class="count">白の通常駒<strong id="whiteCount">16</strong></div><div class="count black">黒の通常駒<strong id="blackCount">16</strong></div></div></section>
 <section class="panel voice-panel"><div class="voice-head"><h2>音声・コマンド</h2><select id="voiceLang" aria-label="音声認識言語"><option value="ja-JP">日本語</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option></select></div><button id="mic" class="mic">🎙 音声認識 OFF · 開始</button><form class="voicebox" id="commandForm"><input id="command" placeholder="ヴァンサル E5へ" autocomplete="off" aria-label="移動コマンド"><button type="submit">実行</button></form><div id="voiceStatus" class="message" role="status">一度オンにすると対局中は連続で聞き取ります。</div><p class="sub" id="voiceExample">例：A1からA3へ / カル B3へ。複数候補の場合は移動元の座標を続けて言えます。</p><p class="sub" id="micNote">一度マイクを許可すると対局中に聞き取りを自動再開します。オフで停止。音声がブラウザの認識サービスへ送信される場合があります。</p></section>
 <section class="panel"><h2>棋譜</h2><div id="history" class="log"><span class="sub">まだ指し手がありません。</span></div></section>
-<section class="panel"><h2>駒</h2><div class="legend" id="legend"></div><p class="sub" id="pieceRule">セルヴァは通常、Nkantの空きマスに自由に移動できます。</p></section></aside></main>
+<section class="panel"><h2>駒</h2><div class="legend" id="legend"></div><p class="sub" id="pieceRule">セルヴァは通常、Nharの空きマスに自由に移動できます。</p></section></aside></main>
 <dialog id="onlineDialog" class="play-dialog" aria-labelledby="onlineHeading">
  <div class="dialog-head"><h2 id="onlineHeading">オンライン対戦</h2><button class="dialog-close" type="button" data-close="onlineDialog" aria-label="閉じる">×</button></div>
  <div id="onlineLobby">
@@ -58,18 +58,18 @@
  <p id="onlineNotice" role="status" class="online-notice"></p>
 </dialog>
 <script src="assets/three.min.js"></script>
-<script src="rules.js"></script>
+<script src="rules.js?v=2"></script>
 <script>const cheb=(a,b)=>Math.max(Math.abs(xOf(a)-xOf(b)),Math.abs(yOf(a)-yOf(b)));
 function evalWhite(st){
  if(st.winner)return st.winner*100000;
- const b=st.b,ws=b.indexOf(S),bs=b.indexOf(-S);let score=0,counts=[0,0];
+ const b=st.b,ws=b.indexOf(S),bs=b.indexOf(-S);let score=0,defenders=[0,0];
  for(let i=0;i<144;i++){let p=b[i];if(!p||Math.abs(p)===S)continue;let s=Math.sign(p),t=Math.abs(p),x=xOf(i),y=yOf(i);
-  counts[s>0?0:1]++;score+=s*(value[t]+.045*(s>0?y:11-y)+.036*(5.5-Math.abs(x-5.5)));
-  if(!st.fallen&&nk(i))score+=s*.03;
+  if(t===R||t===K)defenders[s>0?0:1]++;score+=s*(value[t]+.045*(s>0?y:11-y)+.036*(5.5-Math.abs(x-5.5)));
+  if(!st.fallen&&inNhar(i))score+=s*.03;
   if(st.fallen===-s){let enemy=s>0?bs:ws;score+=s*(.52-.07*cheb(i,enemy))}
  }
  if(st.fallen){let loser=st.fallen, d=cheb(ws,bs);score+=loser*(4.5-.72*d);if(d===1)score+=loser*8;
- // The otherwise winning army must stop the free king reaching its frozen Serlva.
+ // Pressure from the mobile Serlva increases when the other side cannot take it.
  let attacker=loser>0?ws:bs;
  for(let i=0;i<144;i++)if(b[i]*loser<0&&Math.abs(b[i])!==S&&movesFrom(st,i,-loser).some(m=>m.to===attacker))score-=loser*2.2;
  }else{
@@ -77,8 +77,8 @@ function evalWhite(st){
  let d=cheb(ws,bs);
  function kingSafety(i,s){let friends=0;for(let k=0;k<144;k++)if(b[k]*s>0&&Math.abs(b[k])!==S&&cheb(k,i)<=3)friends++;return .10*friends+.07*(s>0?11-yOf(i):yOf(i))}
  score+=kingSafety(ws,1)-kingSafety(bs,-1);
- if(counts[0]<=2)score+=.15*(7-d);
- if(counts[1]<=2)score-=.15*(7-d);
+ if(defenders[0]<=2)score+=.15*(7-d);
+ if(defenders[1]<=2)score-=.15*(7-d);
  }
  return score;
 }
@@ -140,26 +140,26 @@ function parseCommand(raw){
 <script>const $=id=>document.getElementById(id);
 let state=initial(),selected=-1,legal=[],log=[],stack=[],reps=new Map([[posKey(state),1]]),mode='cpu',level='normal',busy=false,gameOver=false,drawReason='',gen=0,last=null,pending=null,view2d=false,resultAfter=0;
 let renderer=null,scene=null,camera=null,boardTiles=null,visuals=new Map(),templates=new Map(),marks=null,shards=[],motion=null,dirty=true,angle=0,zoom=1,recognition=null,listening=false;
-const pieceRules=['','通常：Nkant内の空きマスへ瞬間移動。終盤：全滅した側は全方向1マス、全滅させた側は固定。','縦横に任意の距離。飛び越え不可。','縦横斜めに任意の距離。隣接する駒1個のみ飛び越え可。','L字に移動。途中の駒を飛び越え可。','前後2マス＋横1マス。途中の駒を飛び越え可。','前方斜め1マス、または真後ろ1マス。Nkant内でもセルヴァ以外の相手駒を取れる唯一の駒。'];
+const pieceRules=['','通常：Nhar内の空きマスへ瞬間移動。終盤：レルパンとカルを全て失った側は全方向1マス、相手側は固定。','縦横に任意の距離。飛び越え不可。','縦横斜めに任意の距離。隣接する駒1個のみ飛び越え可。','L字に移動。途中の駒を飛び越え可。','前後2マス＋横1マス。飛び越え可。Nharの外で味方に捕獲手がなく、移動先で取り返されないとき、Nhar内の通常駒を取れます。','前方斜め1マス、または真後ろ1マス。Nhar内でも相手の通常駒を取れます。'];
 const human=()=>!busy&&!gameOver&&(mode==='online'?canPlayOnline():mode==='local'||state.turn===1);
 const tell=s=>$('voiceStatus').textContent=s;
 const pos=i=>V(xOf(i)-5.5,.085,5.5-yOf(i));
 const cellEls=[];
 let beginner=true,guideLayer=null,guideState=null,guideEnabled=null,guideCacheState=null,guideCache=new Map();
-const cardinal=[[1,0],[-1,0],[0,1],[0,-1]],diagonal=[[1,1],[-1,1],[1,-1],[-1,-1]],eight=[...cardinal,...diagonal],guideKnight=[[1,2],[-1,2],[1,-2],[-1,-2],[2,1],[-2,1],[2,-1],[-2,-1]],rerpan=[[1,2],[-1,2],[1,-2],[-1,-2]];
+const cardinal=dirs.slice(0,4);
 function guideFor(i){
  if(guideCacheState!==state){guideCacheState=state;guideCache=new Map()}
  if(guideCache.has(i))return guideCache.get(i);
  const p=state.b[i];if(!p)return [];const t=Math.abs(p),s=Math.sign(p);
- let dirs=[],kind='step';
- if(t===S){dirs=state.fallen?(state.fallen===s?eight:[]):cardinal;kind=state.fallen?'step':'warp'}
- else if(t===VAN){dirs=cardinal;kind='slide'}
- else if(t===F){dirs=eight;kind='slide'}
- else if(t===J){dirs=guideKnight;kind='jump'}
- else if(t===R){dirs=rerpan;kind='jump'}
- else if(t===K)dirs=[[1,s],[-1,s],[0,-s]];
+ let vectors=[],kind='step';
+ if(t===S){vectors=state.fallen?(state.fallen===s?dirs:[]):cardinal;kind=state.fallen?'step':'warp'}
+ else if(t===VAN){vectors=cardinal;kind='slide'}
+ else if(t===F){vectors=dirs;kind='slide'}
+ else if(t===J){vectors=knight;kind='jump'}
+ else if(t===R){vectors=rerpanSteps;kind='jump'}
+ else if(t===K)vectors=[[1,s],[-1,s],[0,-s]];
  let possible=movesFrom(state,i,s);
- let arr=dirs.map(([dx,dy])=>({dx,dy,kind,active:kind==='warp'?possible.length>0:possible.some(m=>{
+ let arr=vectors.map(([dx,dy])=>({dx,dy,kind,active:kind==='warp'?possible.length>0:possible.some(m=>{
  const x=xOf(m.to)-xOf(i),y=yOf(m.to)-yOf(i);return kind==='slide'?Math.sign(x)===Math.sign(dx)&&Math.sign(y)===Math.sign(dy):x===dx&&y===dy
  })}));guideCache.set(i,arr);return arr;
 }
@@ -231,14 +231,14 @@ function initGridDrag(){
 }
 
 function initGrid(){const b=$('board2d');for(let r=11;r>=0;r--){let label=document.createElement('span');label.className='axis2d';label.textContent=r+1;b.append(label);for(let x=0;x<12;x++){let t=idx(x,r),el=document.createElement('button');el.type='button';el.dataset.square=String(t);el.onclick=()=>clickSquare(t);b.append(el);cellEls[t]=el}}b.append(document.createElement('span'));for(let x=0;x<12;x++){let l=document.createElement('span');l.className='axis2d';l.textContent=String.fromCharCode(65+x);b.append(l)}}
-function drawGrid(){for(let i=0;i<144;i++){let el=cellEls[i],p=state.b[i],m=legal.find(m=>m.to===i);el.className='cell'+((xOf(i)+yOf(i))%2?' alt':'')+(!state.fallen&&nk(i)?' nk':'')+(selected===i||pending?.choices.includes(i)?' sel':'')+(last&&(last.from===i||last.to===i)?' last':'')+(m?' legal':'')+(m?.take?' capture':'')+(dragHover===i?(m?' drag-over':' drag-invalid'):'')+(drag2d?.active&&drag2d.from===i?' drag-source':'');el.replaceChildren();if(p){let a=document.createElement('span');a.className=(p>0?'pw':'pb')+(Math.abs(p)===S&&state.fallen===-Math.sign(p)?' locked':'');a.textContent=glyph[Math.abs(p)];el.append(a);if(beginner)addGridGuide(el,i,p)}el.setAttribute('aria-label',coord(i)+(p?' '+sideName(Math.sign(p))+names[Math.abs(p)]:' 空き')+(m?' 移動可能':''));}}
+function drawGrid(){for(let i=0;i<144;i++){let el=cellEls[i],p=state.b[i],m=legal.find(m=>m.to===i);el.className='cell'+((xOf(i)+yOf(i))%2?' alt':'')+(!state.fallen&&inNhar(i)?' nk':'')+(selected===i||pending?.choices.includes(i)?' sel':'')+(last&&(last.from===i||last.to===i)?' last':'')+(m?' legal':'')+(m?.take?' capture':'')+(dragHover===i?(m?' drag-over':' drag-invalid'):'')+(drag2d?.active&&drag2d.from===i?' drag-source':'');el.replaceChildren();if(p){let a=document.createElement('span');a.className=(p>0?'pw':'pb')+(Math.abs(p)===S&&state.fallen===-Math.sign(p)?' locked':'');a.textContent=glyph[Math.abs(p)];el.append(a);if(beginner)addGridGuide(el,i,p)}el.setAttribute('aria-label',coord(i)+(p?' '+sideName(Math.sign(p))+names[Math.abs(p)]:' 空き')+(m?' 移動可能':''));}}
 function updateUI(){
  $('turnDot').classList.toggle('black',state.turn<0);
  $('turnLabel').textContent=mode==='online'&&!gameOver?onlineTurnLabel():gameOver?(state.winner?sideName(state.winner)+'の勝利':'引き分け'):busy?'CPU 思考中…':sideName(state.turn)+'の手番'+(mode==='cpu'?' · あなた':'');
  $('turnMeta').textContent='第'+(log.length+1)+'手';
  $('whiteCount').textContent=state.b.filter(p=>p>1).length;$('blackCount').textContent=state.b.filter(p=>p< -1).length;
- $('phase').textContent=state.fallen?'Nkant 消滅':'Nkant 有効';$('phase').classList.toggle('broken',!!state.fallen);
- $('phaseText').textContent=state.fallen?sideName(state.fallen)+'セルヴァ：全方向1マス ／ '+sideName(-state.fallen)+'セルヴァ：移動不能':'E〜H列ではカルだけが相手の通常駒を取れます。セルヴァは保護されます。全ての駒が進入できます。';
+ $('phase').textContent=state.fallen?'Nhar 消滅':'Nhar 有効';$('phase').classList.toggle('broken',!!state.fallen);
+ $('phaseText').textContent=state.fallen?sideName(state.fallen)+'セルヴァ：全方向1マス ／ '+sideName(-state.fallen)+'セルヴァ：移動不能':'E〜H列ではカルと、条件を満たしたレルパンが通常駒を取れます。片方がレルパンとカルを全て失うとNharは消滅します。';
  $('selectedMeta').textContent=selected<0?'駒をドラッグ、または選択してください':names[Math.abs(state.b[selected])]+' '+coord(selected)+' · '+legal.length+'手';
  $('pieceRule').textContent=selected<0?pieceRules[1]:pieceRules[Math.abs(state.b[selected])];
  $('lastMove').textContent=last?coord(last.from)+' → '+coord(last.to):'対局開始';
@@ -261,13 +261,13 @@ function commit(m){
  log.push(sideName(was.turn)+' '+names[Math.abs(p)]+' '+coord(m.from)+' → '+coord(m.to)+(q?' × '+names[Math.abs(q)]:''));
  animateMove(m,q,p);let key=posKey(state),count=(reps.get(key)||0)+1;reps.set(key,count);
  if(state.winner){gameOver=true;resultAfter=performance.now()+830;const won=state;setTimeout(()=>{if(state===won&&gameOver)updateUI()},870)}else{drawReason=drawMessage(state,count);gameOver=!!drawReason}
- if(!was.fallen&&state.fallen){paintNkant();tell('Nkant消滅！ '+sideName(state.fallen)+'のセルヴァが解放された。')}
+ if(!was.fallen&&state.fallen){paintNhar();tell('Nhar消滅！ '+sideName(state.fallen)+'のセルヴァが解放された。')}
  else tell(q?(names[Math.abs(q)]+' を捕獲。'):'移動しました。');
  if(mode==='cpu'&&state.turn===-1&&!gameOver){busy=true;updateUI();scheduleCPU()}else{busy=false;updateUI()}
 }
 function scheduleCPU(){const run=++gen;setTimeout(()=>{if(run!==gen||gameOver||mode!=='cpu'||state.turn!==-1)return;let m=chooseCPU(state,level,reps);busy=false;if(m)commit(m);else{gameOver=true;drawReason='合法手がありません。';updateUI()}},450)}
-function resetGame(){cleanDrag();gen++;resultAfter=0;pauseVoice();state=initial();stack=[];log=[];reps=new Map([[posKey(state),1]]);busy=false;gameOver=false;drawReason='';last=null;selected=-1;legal=[];pending=null;mode=$('mode').value;level=$('level').value;clearAnimation();syncPieces();paintNkant();tell('新しい対局を開始しました。');updateUI()}
-function undo(){if(!stack.length)return;cleanDrag();gen++;resultAfter=0;busy=false;let prev=stack.pop();if(mode==='cpu'&&prev.state.turn===-1&&stack.length)prev=stack.pop();state=prev.state;last=prev.last;log=prev.log;drawReason='';gameOver=false;selected=-1;legal=[];pending=null;reps=new Map();for(const h of [...stack,{state}]){let k=posKey(h.state);reps.set(k,(reps.get(k)||0)+1)}clearAnimation();syncPieces();paintNkant();tell('手を戻しました。');updateUI();if(mode==='cpu'&&state.turn===-1){busy=true;updateUI();scheduleCPU()}}
+function resetGame(){cleanDrag();gen++;resultAfter=0;pauseVoice();state=initial();stack=[];log=[];reps=new Map([[posKey(state),1]]);busy=false;gameOver=false;drawReason='';last=null;selected=-1;legal=[];pending=null;mode=$('mode').value;level=$('level').value;clearAnimation();syncPieces();paintNhar();tell('新しい対局を開始しました。');updateUI()}
+function undo(){if(!stack.length)return;cleanDrag();gen++;resultAfter=0;busy=false;let prev=stack.pop();if(mode==='cpu'&&prev.state.turn===-1&&stack.length)prev=stack.pop();state=prev.state;last=prev.last;log=prev.log;drawReason='';gameOver=false;selected=-1;legal=[];pending=null;reps=new Map();for(const h of [...stack,{state}]){let k=posKey(h.state);reps.set(k,(reps.get(k)||0)+1)}clearAnimation();syncPieces();paintNhar();tell('手を戻しました。');updateUI();if(mode==='cpu'&&state.turn===-1){busy=true;updateUI();scheduleCPU()}}
 function executeCommand(raw){
  if(!human())return tell('現在は操作できません。');let {type,squares}=parseCommand(raw.trim());if(!squares.length)return tell('座標が認識できません。例：ヴァンサル A3へ');
  if(pending&&squares.length===1&&pending.choices.includes(squares[0])&&(!type||Math.abs(state.b[squares[0]])===type)){let move=movesFrom(state,squares[0]).find(m=>m.to===pending.to);if(move){commit(move);return}}
@@ -348,8 +348,8 @@ for(let i=1;i<=6;i++){let e=document.createElement('span'),b=document.createElem
 // Three.js scene, with model geometries batched by material to keep 34 pieces practical on tablets.
 function modelFor(p){if(!templates.has(p))templates.set(p,batchModel(Math.abs(p)-1,p>0?'white':'black'));let g=templates.get(p).clone(true);g.scale.setScalar(.45);if(p<0)g.rotation.y=Math.PI;return g}
 function syncPieces(){if(!scene)return;for(const g of visuals.values())scene.remove(g);visuals.clear();for(let i=0;i<144;i++)if(state.b[i]){let g=modelFor(state.b[i]);g.position.copy(pos(i));g.userData.square=i;scene.add(g);visuals.set(i,g)}dirty=true}
-function tileColor(i){let alt=(xOf(i)+yOf(i))%2;return new THREE.Color(!state.fallen&&nk(i)?(alt?0x28544c:0x397164):(alt?0x303a4a:0x535b6a))}
-function paintNkant(){if(!boardTiles)return;for(let i=0;i<144;i++)boardTiles.setColorAt(i,tileColor(i));boardTiles.instanceColor.needsUpdate=true;dirty=true}
+function tileColor(i){let alt=(xOf(i)+yOf(i))%2;return new THREE.Color(!state.fallen&&inNhar(i)?(alt?0x28544c:0x397164):(alt?0x303a4a:0x535b6a))}
+function paintNhar(){if(!boardTiles)return;for(let i=0;i<144;i++)boardTiles.setColorAt(i,tileColor(i));boardTiles.instanceColor.needsUpdate=true;dirty=true}
 function marker(i,color,r,solid=false){let m=new THREE.Mesh(solid?new THREE.CircleGeometry(r,32):new THREE.RingGeometry(r-.045,r,36),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.87,side:THREE.DoubleSide,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.copy(pos(i));m.position.y=.099;marks.add(m)}
 function updateMarks(){if(!marks)return;for(const c of [...marks.children]){marks.remove(c);c.geometry.dispose();c.material.dispose()}
  if(last){marker(last.from,0xc8a264,.36);marker(last.to,0xc8a264,.43)}if(selected>=0)marker(selected,0xffe2a4,.47);for(const m of legal)marker(m.to,m.take?0xffac88:0x96edcb,m.take?.46:.13,!m.take);if(pending)for(const i of pending.choices)marker(i,0xffe2a4,.47);if(dragHover>=0)marker(dragHover,legal.some(m=>m.to===dragHover)?0xb6ffca:0xff7373,.49);
@@ -378,7 +378,7 @@ function init3D(){
  const base=new THREE.Mesh(new THREE.BoxGeometry(13.25,.32,13.25),new THREE.MeshStandardMaterial({color:0x202638,metalness:.68,roughness:.37}));base.position.y=-.18;scene.add(base);
  boardTiles=new THREE.InstancedMesh(new THREE.BoxGeometry(.985,.07,.985),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.74,metalness:.08}),144);const dummy=new THREE.Object3D();for(let i=0;i<144;i++){dummy.position.copy(pos(i));dummy.position.y=.025;dummy.updateMatrix();boardTiles.setMatrixAt(i,dummy.matrix);boardTiles.setColorAt(i,tileColor(i))}scene.add(boardTiles);
  for(let i=0;i<12;i++){makeLabel(String.fromCharCode(65+i),i-5.5,6.27);makeLabel(String(i+1),-6.27,5.5-i)}
- marks=new THREE.Group();scene.add(marks);syncPieces();paintNkant();resize();
+ marks=new THREE.Group();scene.add(marks);syncPieces();paintNhar();resize();
  const canvas=renderer.domElement;let pointers=new Map(),moved=false,ray=new THREE.Raycaster(),plane=new THREE.Plane(V(0,1,0),-.07);
  function cast(e){const rect=canvas.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);return ray.ray.intersectPlane(plane,new THREE.Vector3())}
  function squareAt(v){if(!v)return -1;let x=Math.floor(v.x+6),y=Math.floor(6-v.z);return inside(x,y)?idx(x,y):-1}
@@ -427,5 +427,5 @@ $('viewMode').onclick=()=>setView(!view2d);$('angle').onclick=()=>{angle=(angle+
 initGrid();initGridDrag();try{init3D();setView(false)}catch(e){console.error(e);renderer=null;$('renderError').hidden=false;setView(true)}
 new ResizeObserver(resize).observe($('stage'));updateUI();
 </script>
-<script src="play.js?v=3"></script>
+<script src="play.js?v=4"></script>
 </body></html>

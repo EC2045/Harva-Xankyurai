@@ -134,7 +134,7 @@ function receiveOnlineRoom(room) {
       clearAnimation();
       syncPieces();
     }
-    paintNkant();
+    paintNhar();
   }
   if (room.phase === 'closed' && before?.phase !== 'closed') {
     cleanDrag();

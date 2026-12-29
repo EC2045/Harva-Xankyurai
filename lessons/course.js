@@ -25,7 +25,7 @@ const courseUnits = [
       },
       {
         id: 'capture-outside', title: '相手の駒を取る', prompt: 'ヴァンサルで黒のカルを取りましょう。',
-        pieces: { C4: VAN, C7: -K, A8: -VAN }, steps: [{ moves: [['C4', 'C7']] }],
+        pieces: { C4: VAN, C7: -K, A8: -R }, steps: [{ moves: [['C4', 'C7']] }],
         hint: '黒のカルは C7 にいます。ヴァンサルから同じ列をたどってみましょう。',
         explanation: '相手の駒がいるマスに合法な移動で入ると、その駒を取れます。',
       },
@@ -67,75 +67,98 @@ const courseUnits = [
       },
       {
         id: 'black-kar', title: '黒の「前」はどっち？', prompt: '黒の手番です。カル（△）で白のカルを取りましょう。',
-        pieces: { F6: -K, E5: K, A8: VAN }, turn: -1, steps: [{ moves: [['F6', 'E5']] }],
+        pieces: { F6: -K, E5: K, A8: R }, turn: -1, steps: [{ moves: [['F6', 'E5']] }],
         hint: '黒にとっての前は、段の数字が小さくなる方向です。',
         explanation: '黒のカルは斜め下が前です。白のカルは斜め上に進みます。両方とも、真後ろにも1マス動けます。',
       },
     ],
   },
   {
-    title: 'Nkantを使う',
-    description: '中央の4列を守るルールと、カルの特例。',
+    title: 'Nharを使う',
+    description: '中央の4列で使えるカルとレルパンの捕獲。',
     exercises: [
       {
-        id: 'serlva-warp', title: 'セルヴァの瞬間移動', prompt: 'セルヴァ（✦）で、Nkant内の空いている H9 に移動しましょう。',
+        id: 'serlva-warp', title: 'セルヴァの瞬間移動', prompt: 'セルヴァ（✦）で、Nhar内の空いている H9 に移動しましょう。',
         pieces: { F6: S, G7: -S, H7: K }, steps: [{ moves: [['F6', 'H9']], target: 'H9' }],
-        hint: 'NkantはE〜H列です。移動先が空いていれば、距離や途中の駒は問いません。',
-        explanation: 'Nkantがある間、セルヴァはE〜H列の空きマスに自由に移れます。',
+        hint: 'NharはE〜H列です。移動先が空いていれば、距離や途中の駒は問いません。',
+        explanation: 'Nharがある間、セルヴァはE〜H列の空きマスに自由に移れます。',
       },
       {
-        id: 'enter-nkant', title: '中央に入れる駒', prompt: 'Nkantの空きマスに、通常の動きで入れるのは誰ですか？',
+        id: 'enter-nkant', title: '中央に入れる駒', prompt: 'Nharの空きマスに、通常の動きで入れるのは誰ですか？',
         options: ['セルヴァだけ', 'カルだけ', 'どの駒でも入れる'], answer: 2,
         hint: '中央に入ることと、中央で相手を取ることは別のルールです。',
-        explanation: 'すべての駒がNkantに入れます。違いが出るのは、駒を取るときです。',
+        explanation: 'すべての駒がNharに入れます。違いが出るのは、駒を取るときです。',
       },
       {
         id: 'nkant-blocks-capture', title: '中央の捕獲制限', prompt: 'F4 の白ヴァンサルは、F6 の黒カルを取れますか？',
         pieces: { F4: VAN, F6: -K }, options: ['取れる', '取れない'], answer: 1,
         hint: '捕獲する先の F6 は、E〜H列のどこにありますか？',
-        explanation: 'F6 はNkantの中です。Nkant内で通常駒を取れるのはカルだけです。',
+        explanation: 'F6 はNharの中です。ヴァンサルはNhar内の駒を取れません。カルと、条件を満たしたレルパンは通常駒を取れます。',
       },
       {
-        id: 'kar-exception', title: '中央で取れるカル', prompt: '白のカルで、Nkant内にいる黒の通常駒を取りましょう。',
-        pieces: { D6: K, E7: -K, B8: -VAN }, steps: [{ moves: [['D6', 'E7']] }],
+        id: 'kar-exception', title: '中央で取れるカル', prompt: '白のカルで、Nhar内にいる黒の通常駒を取りましょう。',
+        pieces: { D6: K, E7: -K, B8: -R }, steps: [{ moves: [['D6', 'E7']] }],
         hint: '白の前は段の数字が増える向きです。D6 の斜め前を見てください。',
-        explanation: 'カルはNkant内でも相手の通常駒を取れます。セルヴァに対しては、この特例は使えません。',
+        explanation: 'カルはNhar内でも相手の通常駒を取れます。セルヴァに対しては、この特例は使えません。',
+      },
+      {
+        id: 'rerpan-special', title: 'レルパンの特殊捕獲',
+        prompt: 'Nharの外には取れる相手駒がいません。D5 の白レルパンで Nhar 内の黒ヤントを取りましょう。',
+        pieces: { D5: R, E7: -J, H10: -K }, steps: [{ moves: [['D5', 'E7']] }],
+        hint: 'レルパンの跳び先 E7 に黒ヤントがいます。捕獲したあと、H10 の黒カルは E7 に届きません。',
+        explanation: 'Nhar外で味方に捕獲手がなく、E7 で取り返されないので、レルパンは黒ヤントを取れます。',
+      },
+      {
+        id: 'rerpan-outside-first', title: '味方に区域外の捕獲手がある',
+        prompt: 'D5 の白レルパンは、Nhar内の E7 にいる黒ヤントを取れますか？',
+        pieces: { A3: VAN, A5: -F, D5: R, E7: -J, H10: -K },
+        options: ['取れる', '取れない'], answer: 1,
+        hint: 'レルパンだけでなく、Nharの外にいる味方も見てみましょう。',
+        explanation: 'A3 の白ヴァンサルが Nhar 外の A5 で相手駒を取れます。味方に区域外での捕獲手があるので、レルパンの特殊捕獲はできません。',
+      },
+      {
+        id: 'rerpan-unsafe-square', title: '移動先で取り返される',
+        prompt: 'D5 の白レルパンで E7 の黒ヤントを取ろうとしています。この捕獲はできますか？',
+        pieces: { D5: R, E7: -J, F8: -K },
+        options: ['取れる', '取れない'], answer: 1,
+        hint: 'E7 にレルパンが移動したとき、F8 の黒カルの斜め前を見てください。',
+        explanation: 'F8 の黒カルが E7 でレルパンを取り返せるので、この特殊捕獲はできません。',
       },
       {
         id: 'serlva-protection', title: '守られているセルヴァ', prompt: 'E6 の白カルは、F7 の黒セルヴァを今すぐ取れますか？',
-        pieces: { E6: K, F7: -S }, options: ['カルなので取れる', 'Nkantがあるので取れない'], answer: 1,
+        pieces: { E6: K, F7: -S }, options: ['カルなので取れる', 'Nharがあるので取れない'], answer: 1,
         hint: 'カルの特例で取れるのは通常駒です。セルヴァは通常駒に数えるでしょうか？',
-        explanation: 'Nkantがある間、どの駒もセルヴァは取れません。カルの特例は通常駒が対象です。',
+        explanation: 'Nharがある間、どの駒もセルヴァは取れません。カルの特例は通常駒が対象です。',
       },
     ],
   },
   {
     title: '終盤のルール',
-    description: 'Nkantの消滅から、勝利と引き分けまで。',
+    description: 'Nharの消滅から、勝利と引き分けまで。',
     exercises: [
       {
-        id: 'last-normal-piece', title: 'Nkantを消す一手', prompt: '黒に残った最後の通常駒を取りましょう。',
-        pieces: { C4: VAN, C7: -K, F5: S, F7: -S }, steps: [{ moves: [['C4', 'C7']] }],
-        hint: 'セルヴァは通常駒に数えません。黒のカルを縦の移動で取れます。',
-        explanation: '黒の通常駒が0になり、Nkantが消えました。次の黒の手番では、黒セルヴァが1マスずつ動けます。',
+        id: 'last-nhar-defender', title: 'Nharを消す一手', prompt: '黒のレルパンはすでに0です。C7 にいる黒の最後のカルを取りましょう。',
+        pieces: { B2: K, C4: VAN, C7: -K, F5: S, F7: -S, A9: -J }, steps: [{ moves: [['C4', 'C7']] }],
+        hint: 'C4 の白ヴァンサルは同じ列の C7 に届きます。A9 の黒ヤントは残っていてもかまいません。',
+        explanation: '黒のヤントは残っていますが、レルパンもカルも0になったためNharが消えました。黒セルヴァが1マスずつ動けます。',
       },
       {
-        id: 'fixed-serlva', title: 'どちらのセルヴァが動く？', prompt: '黒の通常駒が全滅しました。動けるセルヴァはどちらですか？',
+        id: 'nhar-fixed-serlva', title: 'どちらのセルヴァが動く？', prompt: '黒のレルパンとカルが全滅しました。動けるセルヴァはどちらですか？',
         options: ['白だけ', '黒だけ', '両方'], answer: 1,
-        hint: '動けるのは、残っている駒がセルヴァだけになった側です。',
-        explanation: '黒セルヴァは全方向に1マス動けます。通常駒が残った白のセルヴァはその場に固定されます。',
+        hint: '動けるのは、レルパンとカルが両方とも0になった側です。',
+        explanation: '黒セルヴァは全方向に1マス動けます。白のセルヴァはその場に固定されます。',
       },
       {
-        id: 'fallen-serlva', title: '終盤は1マスずつ', prompt: '通常駒が全滅した白のセルヴァを、斜め右上へ1マス動かしましょう。',
+        id: 'fallen-serlva', title: '終盤は1マスずつ', prompt: 'レルパンとカルを失った白のセルヴァを、斜め右上へ1マス動かしましょう。',
         pieces: { F6: S, H8: -S, I8: -VAN }, fallen: 1, steps: [{ moves: [['F6', 'G7']] }],
         hint: '斜め右上なら、列の文字と段の数字が1つずつ進みます。',
-        explanation: '終盤の白セルヴァは F6 → G7 と進めます。Nkantは消えているので、中央4列の外にも移れます。',
+        explanation: '終盤の白セルヴァは F6 → G7 と進めます。Nharは消えているので、中央4列の外にも移れます。',
       },
       {
-        id: 'take-serlva', title: 'セルヴァを取って勝つ', prompt: 'ここではNkantが消えています。白の一手で対局を終わらせましょう。',
+        id: 'take-serlva', title: 'セルヴァを取って勝つ', prompt: 'ここではNharが消えています。白の一手で対局を終わらせましょう。',
         pieces: { E6: VAN, E4: S, F6: -S }, fallen: -1, steps: [{ moves: [['E6', 'F6']] }],
         hint: 'E6 から同じ段に、相手のセルヴァが見えています。',
-        explanation: 'Nkantがないので、ヴァンサルが黒セルヴァを取って白の勝ちです。',
+        explanation: 'Nharがないので、ヴァンサルが黒セルヴァを取って白の勝ちです。',
       },
       {
         id: 'draw-rules', title: '取り合いが止まったら', prompt: '駒を1つも取らない手が120手続いたときの結果は？',
@@ -154,7 +177,7 @@ const courseUnits = [
         pieces: { D5: K, C8: -VAN }, steps: [{ moves: [['D5', 'E6']] }],
         hint: '白カルの候補は C6 と E6。黒ヴァンサルの C8 から縦の道を見てみましょう。',
         retry: 'C6 は、黒ヴァンサルがいる C8 と同じ列です。黒の次の一手も考えてみましょう。',
-        explanation: 'C6 は C8 と同じ列で取られます。E6 はその直線から外れ、Nkantの中にも入れます。',
+        explanation: 'C6 は C8 と同じ列で取られます。E6 はその直線から外れ、Nharの中にも入れます。',
       },
       {
         id: 'serlva-comeback', title: 'セルヴァだけで逆転', prompt: '白はセルヴァだけです。斜めに近づき、黒の応手のあと、白の2手目でセルヴァを取りましょう。',
@@ -165,16 +188,16 @@ const courseUnits = [
       },
       {
         id: 'break-then-win', title: '守りを消して勝つ', prompt: '白のヴァンサルで黒カルを取りましょう。黒セルヴァがE7へ逃げたら、同じヴァンサルで追ってください。',
-        pieces: { C4: VAN, C7: -K, F5: S, F7: -S },
+        pieces: { B2: K, C4: VAN, C7: -K, F5: S, F7: -S, A9: -J },
         steps: [{ moves: [['C4', 'C7']], reply: ['F7', 'E7'] }, { moves: [['C7', 'E7']] }],
-        hint: 'C7 の黒カルが最後の通常駒です。取ったあとは、ヴァンサルの横移動も使えます。',
-        explanation: 'C4 → C7 でNkantが消滅し、続く C7 → E7 でセルヴァを捕獲。終盤への切り替わりを利用した勝ち方です。',
+        hint: 'C7 の黒カルを取ると、黒のレルパンとカルが両方とも0になります。取ったあとは、ヴァンサルの横移動も使えます。',
+        explanation: 'C4 → C7 でNharが消滅し、続く C7 → E7 でセルヴァを捕獲。終盤への切り替わりを利用した勝ち方です。',
       },
       {
         id: 'opening-board', title: '初期配置で指す', prompt: '本番と同じ盤面です。A2 の白カルを、斜め前の B3 に動かしましょう。',
         fullBoard: true, steps: [{ moves: [['A2', 'B3']], target: 'B3' }],
         hint: '左端がA列、白の手前が1段です。A2のカルは右斜め前にだけ進めます。',
-        explanation: '初手は A2 → B3。実戦でも、今練習した動きとNkantのルールをそのまま使えます。',
+        explanation: '初手は A2 → B3。実戦でも、今練習した動きとNharのルールをそのまま使えます。',
       },
     ],
   },
@@ -474,7 +497,7 @@ function drawExerciseBoard() {
   const moves = exerciseSelection >= 0 ? movesFrom(exerciseState, exerciseSelection) : [];
   for (const [i, cell] of exerciseCells) {
     const p = exerciseState.b[i];
-    cell.classList.toggle('nk', !exerciseState.fallen && nk(i));
+    cell.classList.toggle('nk', !exerciseState.fallen && inNhar(i));
     cell.classList.toggle('lesson-goal', i === goal);
     cell.classList.toggle('lesson-selected', i === exerciseSelection);
     cell.classList.toggle('lesson-legal', exerciseHints >= 2 && moves.some(move => move.to === i));
@@ -492,7 +515,7 @@ function drawExerciseBoard() {
   }
   setText('lessonTurn', exerciseState.winner ? sideName(exerciseState.winner) + 'の勝利' :
     exerciseFinished ? '手順完了' : sideName(exerciseState.turn) + 'の手番');
-  setText('lessonPhase', exerciseState.fallen ? 'Nkant消滅' : 'Nkant有効 · E〜H列');
+  setText('lessonPhase', exerciseState.fallen ? 'Nhar消滅' : 'Nhar有効 · E〜H列');
   $('lessonPhase').classList.toggle('fallen', Boolean(exerciseState.fallen));
   setText('lessonMoveLine', exerciseLast.length ? exerciseMoveText : '駒を選び、移動先を選んでください。');
   $('lessonMoveLine').hidden = !currentExercise.steps;

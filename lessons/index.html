@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#111813">
   <title>対局レッスン | Harva-Xankyurai</title>
   <link rel="canonical" href="https://hx.tasrva.xyz/lessons/">
-  <meta name="description" content="盤面を動かして学べる5ユニット・23問。駒の動き、Nkantのルール、2手先の勝ち筋まで練習できます。">
+  <meta name="description" content="盤面を動かして学べる5ユニット・26問。駒の動き、Nharのルール、2手先の勝ち筋まで練習できます。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Harva-Xankyurai">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="Harva-Xankyurai｜対局レッスン">
-  <meta property="og:description" content="盤面を動かして学べる5ユニット・23問。駒の動き、Nkantのルール、2手先の勝ち筋まで練習できます。">
+  <meta property="og:description" content="盤面を動かして学べる5ユニット・26問。駒の動き、Nharのルール、2手先の勝ち筋まで練習できます。">
   <meta property="og:url" content="https://hx.tasrva.xyz/lessons/">
   <meta property="og:image" content="https://hx.tasrva.xyz/lessons/share.png">
   <meta property="og:image:type" content="image/png">
@@ -20,15 +20,15 @@
   <meta property="og:image:alt" content="対局レッスンのタイトルと、実戦問題「セルヴァだけで逆転」の練習盤。">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Harva-Xankyurai｜対局レッスン">
-  <meta name="twitter:description" content="盤面を動かして学べる5ユニット・23問。駒の動き、Nkantのルール、2手先の勝ち筋まで練習できます。">
+  <meta name="twitter:description" content="盤面を動かして学べる5ユニット・26問。駒の動き、Nharのルール、2手先の勝ち筋まで練習できます。">
   <meta name="twitter:image" content="https://hx.tasrva.xyz/lessons/share.png">
   <meta name="twitter:image:alt" content="対局レッスンのタイトルと、実戦問題「セルヴァだけで逆転」の練習盤。">
   <link rel="stylesheet" href="course.css?v=2">
-  <script src="../rules.js" defer></script>
+  <script src="../rules.js?v=2" defer></script>
   <script src="../assets/three.min.js" defer></script>
   <script src="../assets/pieces-3d.js" defer></script>
-  <script src="board-3d.js" defer></script>
-  <script src="course.js?v=2" defer></script>
+  <script src="board-3d.js?v=2" defer></script>
+  <script src="course.js?v=3" defer></script>
 </head>
 <body>
 <header class="lesson-header">
@@ -55,8 +55,9 @@
       <summary>対局ルールを確認する</summary>
       <ol>
         <li>白から交互に1手ずつ指します。合法な移動先に相手の駒がいれば捕獲できます。</li>
-        <li>NkantはE〜H列です。どの駒も入れますが、Nkant内で相手の通常駒を取れるのはカルだけです。Nkantがある間は、どこでもセルヴァを捕獲できません。</li>
-        <li>片方の通常駒が全滅するとNkantが消滅します。全滅した側のセルヴァは全方向に1マス動けます。全滅させた側のセルヴァはその場に固定されます。</li>
+        <li>NharはE〜H列です。どの駒も入れます。Nhar内で相手の通常駒を取れるのはカルと、特殊捕獲の条件を満たしたレルパンです。</li>
+        <li>味方のどの駒にもNharの外で相手駒を取る合法手がなく、移動先で直後に取り返されないとき、レルパンはNhar内の通常駒を取れます。セルヴァはNharが消えるまで捕獲できません。</li>
+        <li>片方のレルパンとカルが両方とも0になるとNharが消滅します。その側のセルヴァは全方向に1マス動けます。相手のセルヴァはその場に固定されます。</li>
         <li>相手のセルヴァを取ると勝ちです。同じ局面が3回、捕獲なしで120手、または合法手がない場合は引き分けです。</li>
       </ol>
     </details>
