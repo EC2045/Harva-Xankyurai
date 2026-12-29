@@ -14,11 +14,13 @@ const ACTIVE_LIMIT = 4;
 const assets = new Map([
   ['/', ['index.html', 'text/html']],
   ['/index.html', ['index.html', 'text/html']],
+  ['/share.png', ['share.png', 'image/png']],
   ['/rules.js', ['rules.js', 'text/javascript']],
   ['/play.js', ['play.js', 'text/javascript']],
   ['/play.css', ['play.css', 'text/css']],
   ['/lessons/', ['lessons/index.html', 'text/html']],
   ['/lessons/index.html', ['lessons/index.html', 'text/html']],
+  ['/lessons/share.png', ['lessons/share.png', 'image/png']],
   ['/lessons/course.css', ['lessons/course.css', 'text/css']],
   ['/lessons/course.js', ['lessons/course.js', 'text/javascript']],
 ]);
@@ -252,7 +254,7 @@ function createGameServer({ trustProxy = false, now = Date.now } = {}) {
       const [file, type] = asset;
       const body = readFileSync(join(ROOT, file));
       res.writeHead(200, {
-        'Content-Type': type + '; charset=utf-8',
+        'Content-Type': type.startsWith('image/') ? type : type + '; charset=utf-8',
         'Content-Length': body.length,
         'Cache-Control': 'no-cache',
       });
