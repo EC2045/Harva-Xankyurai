@@ -12,6 +12,15 @@ const GAME_TIMEOUT = 120_000;
 const ROOM_LIMIT = 256;
 const ACTIVE_LIMIT = 4;
 const assets = new Map([
+  ['/i18n.js', ['i18n.js', 'text/javascript']],
+  ['/lang/ja.lang', ['lang/ja.lang', 'text/plain']],
+  ['/lang/en.lang', ['lang/en.lang', 'text/plain']],
+  ['/lang/ar.lang', ['lang/ar.lang', 'text/plain']],
+  ['/lang/zh-Hans.lang', ['lang/zh-Hans.lang', 'text/plain']],
+  ['/lang/zh-Hant.lang', ['lang/zh-Hant.lang', 'text/plain']],
+  ['/lang/ko.lang', ['lang/ko.lang', 'text/plain']],
+  ['/lang/es.lang', ['lang/es.lang', 'text/plain']],
+  ['/lang/eo.lang', ['lang/eo.lang', 'text/plain']],
   ['/', ['index.html', 'text/html']],
   ['/index.html', ['index.html', 'text/html']],
   ['/share.png', ['share.png', 'image/png']],
